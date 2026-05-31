@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<!DOCTYPE cda-configuration SYSTEM "cda-settings.dtd"><cda-configuration>
+    <transaction-manager-lookup-class>ru.cft.platform.core.dao.datasource.impl.XATransactionManagerLookup</transaction-manager-lookup-class>
+    <data-source-lookup-class>ru.cft.platform.core.dao.datasource.tomcat.TomcatPoolDataSourceLookup</data-source-lookup-class>
+    <connection-factory-class>ru.cft.platform.core.container.connection.ConnectionFactory</connection-factory-class>
+    <database-units defaultDatabaseType="main">
+
+        <database-unit alias="BUSINESS-DATA">
+        	<database type="main">
+        		<data-source-postgres>app_srv_pgs</data-source-postgres>
+        		<data-source-adm>app_adm</data-source-adm>
+        	</database>
+        </database-unit>
+
+        <database-unit alias="SYSTEM-DATA">
+        	<database type="main">
+        		<data-source-postgres>app_srv_pgs</data-source-postgres>
+        		<data-source-adm>app_adm</data-source-adm>
+        	</database>
+        </database-unit>
+
+        <database-unit alias="SECURITY">
+        	<database type="main">
+        		<data-source-postgres>security</data-source-postgres>
+        	</database>
+        </database-unit>
+
+        <database-unit alias="METAMODEL">
+        	<database type="main">
+        		<data-source read-only="true">matamodel</data-source>
+        	</database>            
+        </database-unit>  
+    </database-units>
+</cda-configuration>
+

@@ -1,0 +1,56 @@
+---
+- name: Configure NFS client mount
+  hosts: nfs_clients
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Install NFS client packages
+      apt:
+        name: nfs-common
+        state: present
+        update_cache: yes
+    - name: Ensure /fio directory exists before mount
+      file:
+        path: "{{ nfs_local_path }}"
+        state: directory
+        mode: '0755'
+
+    - name: Add NFS mount to /etc/fstab
+      lineinfile:
+        path: /etc/fstab
+        regexp: '^{{ nfs_server }}:{{ nfs_remote_path }}\s+\S+\s+nfs'
+        line: "{{ nfs_server }}:{{ nfs_remote_path }}  {{ nfs_local_path }}  nfs  {{ nfs_mount_opts }}  0  0"
+        create: true
+        backup: true
+      register: fstab_updated
+
+    - name: Unmount NFS share (if changed or currently mounted with wrong options)
+      mount:
+        path: "{{ nfs_local_path }}"
+        state: unmounted
+      when: fstab_updated.changed
+      ignore_errors: yes
+
+    - name: Mount NFS share with new options
+      mount:
+        path: "{{ nfs_local_path }}"
+        src: "{{ nfs_server }}:{{ nfs_remote_path }}"
+        fstype: nfs
+        opts: "{{ nfs_mount_opts }}"
+        state: mounted
+      register: nfs_mount
+
+    - name: Verify NFS mount
+      shell: mountpoint -q {{ nfs_local_path }} && echo "OK" || echo "FAILED"
+      register: mount_check
+      changed_when: false
+      failed_when: mount_check.stdout != "OK"
+
+    - name: Show mount status
+      debug:
+        msg: |
+          NFS Mount Status:
+          - Path: {{ nfs_local_path }}
+          - Status: {{ mount_check.stdout }}
+          - Fstab updated: {{ fstab_updated.changed }}
+          - Mount options: {{ nfs_mount.opts | default('N/A') }}

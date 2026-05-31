@@ -1,0 +1,41 @@
+---
+- name: Create Nexus Maven repositories via Script API
+  hosts: nexus
+#  gather_facts: false
+  vars:
+    nexus_url: "https://172.29.68.30:8084"
+    nexus_user: "admin"
+    nexus_password: "admin"
+    nexus_validate_certs: false
+    blob_store: "default"
+
+
+- name: Nexus. Create libs repo.
+  uri:
+    url: '{{ nexus_url  }}/service/rest/v1/repositories/maven/hosted'
+    method: POST
+    body_format: json
+    body: "{{ lookup('ansible.builtin.file','libs.json') }}"
+    headers:
+      Content-Type: application/json
+    force_basic_auth: yes
+    url_username: admin
+    url_password: "admin"
+    status_code: 201
+  register: v_curl
+
+- name: Nexus. Create pdt repo.
+  uri:
+    url: '{{ nexus_url  }}/service/rest/v1/repositories/maven/hosted'
+    method: POST
+    body_format: json
+    body: "{{ lookup('ansible.builtin.file','pdt.json') }}"
+    headers:
+      Content-Type: application/json
+    force_basic_auth: yes
+    url_username: admin
+    url_password: "admin"
+    status_code: 201
+  register: v_curl
+
+

@@ -1,0 +1,20 @@
+---
+- name: Docker login
+  hosts: nexus1
+  become: yes
+
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+    docker_registry: repo.cft.ru
+    docker_user: a.vinertsev
+    docker_token: 8d607f2c-b05b-3ae2-a2ef-bf11750462ed
+
+  tasks:
+
+    - name: Login to docker registry
+      community.docker.docker_login:
+        registry_url: "{{ docker_registry }}"
+        username: "{{ docker_user }}"
+        password: "{{ docker_token }}"
+        reauthorize: true
+

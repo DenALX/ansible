@@ -1,0 +1,93 @@
+---
+- name: Generate SSL keystore and import to Java truststore
+  hosts: nexus
+#  become: true
+  vars:
+    java_home: "/app/jdk_pro"
+    keytool_bin: "{{ java_home }}/bin/keytool"
+    ssl_dir: "/app/nexus/nexus/etc/ssl"
+    keystore_path: "{{ ssl_dir }}/keystore.jks"
+    pem_path: "{{ ssl_dir }}/nexus.pem"
+    cacerts_path: "{{ java_home }}/lib/security/cacerts"
+      
+    store_pass: "123321"
+    key_pass: "123321"
+    cacerts_pass: "changeit"  # Стандартный пароль Java cacerts
+    
+    cert_alias: "jetty"
+    cert_dname: "CN=nexus.selmash, OU=selmash, O=nexus, L=Unspecified, ST=Unspecified, C=RU"
+    cert_san: "DNS:nexus.selmash,IP:172.29.68.30"
+
+  tasks:
+    - name: Ensure SSL directory exists
+      ansible.builtin.file:
+        path: "{{ ssl_dir }}"
+        state: directory
+        owner: sa
+        group: sa
+        mode: '0755'
+
+    # 🔹 Проверка: существует ли уже keystore
+    - name: Check if keystore already exists
+      ansible.builtin.stat:
+        path: "{{ keystore_path }}"
+      register: keystore_exists
+
+    - name: Generate self-signed keystore
+      ansible.builtin.shell: >
+        {{ keytool_bin }} -genkeypair
+        -alias {{ cert_alias }}
+        -keyalg RSA
+        -keysize 2048
+        -validity 1000
+        -dname "{{ cert_dname }}"
+        -keystore {{ keystore_path }}
+        -storepass {{ store_pass }}
+        -keypass {{ key_pass }}
+        -ext "SAN={{ cert_san }}"
+        -ext "BC=ca:false"
+        -noprompt
+      args:
+        creates: "{{ keystore_path }}"
+      when: not keystore_exists.stat.exists
+
+    - name: Export certificate in PEM format
+      ansible.builtin.shell: >
+        {{ keytool_bin }} -exportcert
+        -alias {{ cert_alias }}
+        -keystore {{ keystore_path }}
+        -storepass {{ store_pass }}
+        -file {{ pem_path }}
+        -rfc
+        -noprompt
+      args:
+        creates: "{{ pem_path }}"
+      when: not keystore_exists.stat.exists
+
+    - name: Secure keystore permissions
+      ansible.builtin.file:
+        path: "{{ keystore_path }}"
+        owner: sa
+        group: sa
+        mode: '0640'
+
+    # 🔹 Проверка: есть ли уже алиас в cacerts
+    - name: Check if certificate is already in cacerts
+      ansible.builtin.shell: >
+        {{ keytool_bin }} -list
+        -alias {{ cert_alias }}
+        -keystore {{ cacerts_path }}
+        -storepass {{ cacerts_pass }}
+      register: cacerts_check
+      failed_when: false
+      changed_when: false
+
+    - name: Import certificate into Java truststore (cacerts)
+      ansible.builtin.shell: >
+        {{ keytool_bin }} -importcert
+        -alias {{ cert_alias }}
+        -file {{ pem_path }}
+        -keystore {{ cacerts_path }}
+        -storepass {{ cacerts_pass }}
+        -noprompt
+      when: cacerts_check.rc != 0

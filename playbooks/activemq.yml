@@ -1,0 +1,4 @@
+---
+- include: ./mq/install_mq.yml
+- include: ./mq/copy_config_mq.yml
+- include: ./mq/start_mq.yml

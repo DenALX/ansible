@@ -1,0 +1,37 @@
+---
+- name: Развернуть конфигурацию приложения
+  hosts: ws
+  gather_facts: true
+  tasks:
+    - name: Развернуть конфиг log4j.properties
+      template:
+        src: log4j2.properties.j2
+        dest: "{{ deploy_dir }}/config/log4j.properties"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: 0644
+
+    - name: Развернуть конфиг transitive-headers.xml
+      template:
+        src: transitive-headers.xml.j2
+        dest: "{{ deploy_dir }}/config/transitive-headers.xml"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: 0644
+
+    - name: Развернуть конфиг webproxy-settings.xml
+      template:
+        src: webproxy-settings.xml.j2
+        dest: "{{ deploy_dir }}/config/webproxy-settings.xml"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: 0644
+
+    - name: Развернуть конфиг webproxy-pools.xml
+      template:
+        src: webproxy-pools.xml.j2
+        dest: "{{ deploy_dir }}/config/webproxy-pools.xml"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: 0644
+

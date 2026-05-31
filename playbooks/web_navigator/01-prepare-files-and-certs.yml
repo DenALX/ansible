@@ -1,0 +1,114 @@
+---
+- name: Prepare configs and certificates (openssl CLI)
+  hosts: nexus1
+#  become: yes
+  gather_facts: yes
+
+  vars:
+
+    app_dir_web: /app/web_navigator
+
+    ssl_dir: "{{ app_dir_web }}/certs"
+    logs_dir: "{{ app_dir_web }}/logs"
+
+    cert_days: 365
+    cert_key_size: 2048
+
+    cert_country: "RU"
+    cert_state: "Unspecified"
+    cert_locality: "Unspecified"
+    cert_organization: "selmash"
+    cert_organizational_unit: "IT"
+
+    cert_ip: "{{ ansible_default_ipv4.address }}"
+    cert_common_name: "{{ cert_ip }}"
+
+  tasks:
+
+    - name: Create directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: "{{ owner_user | default('root') }}"
+        group: "{{ owner_group | default('root') }}"
+        mode: '0755'
+      loop:
+        - "{{ app_dir_web }}"
+        - "{{ ssl_dir }}"
+        - "{{ logs_dir }}"
+
+    - name: Generate nginx.conf
+      ansible.builtin.template:
+        src: nginx.conf.j2
+        dest: "{{ app_dir_web }}/nginx.conf"
+        mode: '0644'
+
+    - name: Generate webapp-config.json
+      ansible.builtin.template:
+        src: webapp-config.json.j2
+        dest: "{{ app_dir_web }}/webapp-config.json"
+        mode: '0644'
+
+    - name: Create OpenSSL config with SAN (IP)
+      ansible.builtin.copy:
+        dest: "{{ ssl_dir }}/openssl.cnf"
+        mode: '0644'
+        content: |
+          [req]
+          default_bits = {{ cert_key_size }}
+          prompt = no
+          default_md = sha256
+          distinguished_name = dn
+          req_extensions = req_ext
+
+          [dn]
+          C = {{ cert_country }}
+          ST = {{ cert_state }}
+          L = {{ cert_locality }}
+          O = {{ cert_organization }}
+          OU = {{ cert_organizational_unit }}
+          CN = {{ cert_common_name }}
+
+          [req_ext]
+          subjectAltName = @alt_names
+
+          [alt_names]
+          IP.1 = {{ cert_ip }}
+
+    - name: Generate private key (openssl)
+      ansible.builtin.command: >
+        openssl genrsa -out {{ ssl_dir }}/web.key {{ cert_key_size }}
+      args:
+        creates: "{{ ssl_dir }}/web.key"
+
+    - name: Generate CSR (openssl)
+      ansible.builtin.command: >
+        openssl req -new
+        -key {{ ssl_dir }}/web.key
+        -out {{ ssl_dir }}/web.csr
+        -config {{ ssl_dir }}/openssl.cnf
+      args:
+        creates: "{{ ssl_dir }}/web.csr"
+
+    - name: Generate self-signed certificate (openssl)
+      ansible.builtin.command: >
+        openssl x509 -req
+        -in {{ ssl_dir }}/web.csr
+        -signkey {{ ssl_dir }}/web.key
+        -out {{ ssl_dir }}/web.crt
+        -days {{ cert_days }}
+        -extensions req_ext
+        -extfile {{ ssl_dir }}/openssl.cnf
+      args:
+        creates: "{{ ssl_dir }}/web.crt"
+
+    - name: Fix permissions key
+      ansible.builtin.file:
+        path: "{{ ssl_dir }}/web.key"
+        mode: '0600'
+
+    - name: Fix permissions cert
+      ansible.builtin.file:
+        path: "{{ ssl_dir }}/web.crt"
+        mode: '0644'
+

@@ -1,0 +1,8 @@
+---
+- include: ./jobs/install_tomcat.yml
+- include: ./jobs/copy_jdk_pro.yml
+- include: ./jobs/prepare_tomcat.yml
+- include: ./jobs/04-config_copy.yml
+- include: ./jobs/05-copy_war.yml
+- include: ./jobs/copy_lic.yml
+

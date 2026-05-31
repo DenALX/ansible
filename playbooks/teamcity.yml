@@ -1,0 +1,3 @@
+---
+- include: ./teamcity/TC_install.yml
+- include: ./teamcity/maven_install.yml

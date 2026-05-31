@@ -1,0 +1,42 @@
+
+---
+- name: Развернуть конфигурацию Nexus
+  hosts: nexus
+  gather_facts: true
+#  become: yes
+#  become_method: sudo
+#  become_user: cft
+  tasks:
+
+    - name: Развернуть конфиг nexus-default.properties
+      template:
+        src: nexus-default.properties.j2
+        dest: "{{ deploy_dir }}/{{ base_dir_nx }}/nexus/etc/nexus-default.properties" 
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: "{{ dir_mode }}"
+
+    - name: Развернуть конфиг jetty-https.xml
+      template:
+        src: jetty-https.xml.j2
+        dest: "{{ deploy_dir }}/{{ base_dir_nx }}/nexus/etc/jetty/jetty-https.xml"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: 0644
+
+    - name: Развернуть скрипт start.sh
+      template:
+        src: start_nexus.sh.j2
+        dest: "{{ deploy_dir }}/{{ base_dir_nx }}/nexus/start_nexus.sh"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: "{{ dir_mode }}"
+
+    - name: Развернуть скрипт stop.sh
+      template:
+        src: stop_nexus.sh.j2
+        dest: "{{ deploy_dir }}/{{ base_dir_nx }}/nexus/stop_nexus.sh"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: "{{ dir_mode }}"
+

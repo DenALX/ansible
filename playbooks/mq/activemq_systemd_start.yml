@@ -1,0 +1,78 @@
+---
+- name: Управление ActiveMQ через systemd
+  hosts: activemq  
+  become: true
+  gather_facts: true
+
+  vars:
+    # Пути и параметры приложения
+    activemq_user: sa
+    activemq_group: sa
+    activemq_home: /app/activemq
+    java_home: /app/jdk_pro
+    
+    # Параметры памяти и JVM
+    activemq_opts_memory: "-Xms2G -Xmx12G"
+    activemq_opts_extra: "-Dorg.apache.activemq.UseDedicatedTaskRunner=true -Djava.util.logging.config.file=logging.properties"
+    activemq_jmx_port: 11299
+
+  tasks:
+    - name: Создать systemd unit файл для ActiveMQ
+      copy:
+        dest: /etc/systemd/system/activemq.service
+        content: |
+          [Unit]
+          Description=Apache ActiveMQ Message Broker
+          After=network.target
+
+          [Service]
+          Type=forking
+          User={{ activemq_user }}
+          Group={{ activemq_group }}
+          WorkingDirectory={{ activemq_home }}
+          ExecStart={{ activemq_home }}/bin/activemq start
+          ExecStop={{ activemq_home }}/bin/activemq stop
+          Environment=JAVA_HOME={{ java_home }}
+          Environment=CATALINA_HOME={{ activemq_home }}
+          Environment=CATALINA_BASE={{ activemq_home }}
+          Environment=ACTIVEMQ_OPTS_MEMORY={{ activemq_opts_memory }}
+          Environment=ACTIVEMQ_OPTS={{ activemq_opts_memory }} {{ activemq_opts_extra }}
+          Environment=ACTIVEMQ_SUNJMX_START=-Dcom.sun.management.jmxremote.port={{ activemq_jmx_port }} -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false
+          Restart=on-failure
+          RestartSec=10
+          TimeoutStartSec=120
+          StandardOutput=journal
+          StandardError=journal
+
+          [Install]
+          WantedBy=multi-user.target
+        mode: '0644'
+        owner: root
+        group: root
+      notify: Reload systemd daemon
+
+    - name: Включить и запустить ActiveMQ
+      systemd:
+        name: activemq
+        state: started
+        enabled: true
+        daemon_reload: true
+      register: systemd_result
+      retries: 3
+      delay: 5
+      until: systemd_result.status.ActiveState == "active" or systemd_result.status.ActiveState == "activating"
+
+    - name: Показать статус сервиса
+      debug:
+        msg: "ActiveMQ статус: {{ systemd_result.status.ActiveState | default('unknown') }}"
+
+  handlers:
+    - name: Reload systemd daemon
+      systemd:
+        daemon_reload: true
+
+    - name: Restart activemq after config change
+      systemd:
+        name: activemq
+        state: restarted
+        daemon_reload: true

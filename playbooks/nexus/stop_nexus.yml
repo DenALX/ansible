@@ -1,0 +1,16 @@
+---
+- name: Запуск stop.sh в фоне
+  hosts: nexus
+#  gather_facts: false
+#  become: no 
+
+  tasks:
+    - name: Start Nexus
+#      become: yes
+#      become_user: sa
+      environment:
+#        JAVA_HOME: "/app/jdk_pro/"
+#        PATH: "/app/jdk_pro/bin:{{ ansible_env.PATH }}"
+        JAVA_HOME: "{{ java_home }}"
+        PATH: "{{ java_home }}/bin:{{ ansible_env.PATH }}"
+      command: nohup "/app/nexus/nexus/stop_nexus.sh"

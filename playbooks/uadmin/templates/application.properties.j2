@@ -1,0 +1,70 @@
+# conf для postgresql
+
+#режим работы DBI - postgresql
+orm.database=DBI
+
+#url для подключения к 2МСА DBI
+orm.uri=http://{{ sp_link }}/rest
+
+#настройки подключения к БД Postgres
+orm.data.dialect=org.hibernate.dialect.PostgreSQLDialect
+orm.data.driver=org.postgresql.Driver
+orm.data.url=jdbc:postgresql://{{ database_ip }}:5432/nbs?currentSchema=uadm,aud,app,rtl,public
+#имя и пароль владельца схемы
+orm.data.username={{ uauser }}
+orm.data.password={{ uapass }}
+
+#настройки подключения к БД Ignite
+orm.metamodel.dialect=org.hibernate.dialect.H2Dialect
+orm.metamodel.driver=org.apache.ignite.IgniteJdbcThinDriver
+
+orm.metamodel.url=jdbc:ignite:thin://127.0.0.1:65482;schema=IBS
+
+orm.metamodel.username=
+orm.metamodel.password=
+
+#выключить внешний пул соединений
+orm.cp.external=false
+
+# логирование во внешний файл
+logging.file.name={{ catalina }}/BASE/logs/uadmin.log
+logging.level.org.springframework.security.oauth2=DEBUG
+logging.level.org.springframework.security=DEBUG
+#logging.level.=DEBUG
+useradmin.security.authorization=PASSWORD
+# авторизация keycloak
+# идентификатор клиента, можно получить после регистрации приложения в KeyCloak
+#spring.security.oauth2.client.registration.keycloak.client-id=keycloak
+# секрет клиента, можно получить после регистрации приложения в KeyCloak
+#spring.security.oauth2.client.registration.keycloak.client-secret=qnpmAvShlhTYo9QQ9JwOvbfZ4gNAAtHJ
+#spring.security.oauth2.client.registration.keycloak.authorization-grant-type=authorization_code
+#spring.security.oauth2.client.registration.keycloak.redirect-uri={baseUrl}/login/oauth2/code/{registrationId}
+#spring.security.oauth2.client.registration.keycloak.redirect-uri=http://172.29.68.195/useradmin-war-1.0.18/login/oauth2/code/keycloak
+#spring.security.oauth2.client.registration.keycloak.scope=openid
+#spring.security.oauth2.client.provider.keycloak.issuer-uri=https://172.29.68.195:8188/realms/cft
+#security.authentication.jwt.expiration=10m
+# рекомендуется устанавливать значение не более 30m
+
+
+# авторизация ADFS
+# Протокол ADFS использует цифровую подпись для обеспечения целостности
+#данных, поэтому необходимо добавить доверительный сертификат в хранилище
+#сертификатов Java (подробнее см. документацию на официальном сайте
+#https://docs.oracle.com/en/java/javase/17/docs/specs/man/keytool.html#importing-acertificate-
+#for-the-ca).
+#spring.security.oauth2.client.registration.adfs.client-id=client-id
+#spring.security.oauth2.client.registration.adfs.client-secret=client-secret
+#spring.security.oauth2.client.registration.adfs.authorization-granttype=authorization_code
+#spring.security.oauth2.client.registration.adfs.redirecturi={baseUrl}/login/oauth2/code/{registrationId}
+#spring.security.oauth2.client.registration.adfs.scope=openid
+#spring.security.oauth2.client.provider.adfs.issuer-uri=https://issuer-uri/adfs
+
+
+# conf для oracle
+#orm.databases=CORE
+#useradmin.security.authorization=[PASSWORD|OAUTH2|ANY]
+#orm.cp.external=false
+
+
+
+

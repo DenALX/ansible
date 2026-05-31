@@ -1,0 +1,14 @@
+---
+- name: Запуск start.sh в фоне
+  hosts: activemq
+#  gather_facts: false
+#  become: no 
+
+  tasks:
+    - name: Start ActiveMQ
+#      become: yes
+#      become_user: sa
+      environment:
+        JAVA_HOME: "{{ java_home }}"
+        PATH: "{{ java_home }}/bin:{{ ansible_env.PATH }}"
+      command: nohup "/app/activemq/start.sh"

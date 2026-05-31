@@ -1,0 +1,73 @@
+---
+- name: Install Docker and Python SDK
+  hosts: nexus1
+  become: true
+
+  vars:
+    docker_sdk_version: "7.1.0"
+    docker_user: "sa"
+
+  tasks:
+
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
+
+    - name: Install Docker packages
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - docker-compose
+          - python3
+          - python3-pip
+          - python3-requests
+        state: present
+
+    - name: Remove old python3-docker package
+      ansible.builtin.apt:
+        name: python3-docker
+        state: absent
+
+    - name: Remove old docker python sdk from pip
+      ansible.builtin.pip:
+        name:
+          - docker
+          - docker-py
+        state: absent
+
+    - name: Install compatible Docker SDK via pip
+      ansible.builtin.pip:
+        name:
+          - "docker=={{ docker_sdk_version }}"
+          - requests
+          - urllib3
+          - websocket-client
+        executable: pip3
+
+    - name: Start and enable Docker
+      ansible.builtin.systemd:
+        name: docker
+        state: started
+        enabled: true
+
+#    - name: Add user to docker group
+#      ansible.builtin.user:
+#        name: "{{ docker_user }}"
+#        groups: docker
+#        append: true
+
+    - name: Verify docker sdk
+      ansible.builtin.command:
+        cmd: >
+          python3 -c
+          "import docker;
+          print(docker.__version__);
+          client=docker.from_env();
+          print(client.version())"
+      register: docker_sdk_check
+      changed_when: false
+
+    - name: Show docker sdk info
+      ansible.builtin.debug:
+        var: docker_sdk_check.stdout_lines
+

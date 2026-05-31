@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd"><properties>
+   
+    <!-- Имя пула пользовательских данных. -->
+    <entry key="tomcat-1.alias">app_srv</entry>
+    <!-- Драйвер для открытия соединений с БД Postgres (работа с прикладными данными). Заменить SERVER,PORT на реальные -->
+    <!--entry key="tomcat-1.driver-url">jdbc:postgresql://bs-pgdb-13.ftc.ru:5432/pg_nvkm_dev?currentSchema=bank,sys,app,rtl,aud,uadm,public,pg_catalog&amp;autosave=ALWAYS&amp;cleanupSavepoints=true</entry-->
+    <!--entry key="tomcat-1.driver-url">jdbc:postgresql://bs-pgdb-13.ftc.ru:5432/pg_nvkm_dev?currentSchema=bank,sys,app,rtl,aud,uadm,public,pg_catalog&amp;autosave=ALWAYS&amp;cleanupSavepoints=true</entry-->
+    <!--entry key="tomcat-1.driver-url">jdbc:postgresql://bs-pgdb-13.ftc.ru:5432/pg_nvkm_dev?currentSchema=app,rtl,aud,public,bank,sys,uadm,pg_catalog</entry-->
+<entry key="tomcat-1.driver-url">jdbc:postgresql://{{ database_ip }}:{{ db_port}}/{{ scheme_name }}?currentSchema=bank,sys,app,rtl,aud,uadm,public</entry>
+<entry key="tomcat-1.factory-class">org.postgresql.Driver</entry>    <!-- Имя пользователя - APP_SRV.  -->
+    <entry key="tomcat-1.user">app_srv</entry>
+    <!-- Пароль пользователя (может быть зашифрован утилитой CRPWD). Заменить PASSWORD на реальный пароль пользователя, указанного выше -->
+    <entry key="tomcat-1.password">app_srv</entry>
+    <!--Таймаут для неактивных соединений в пуле (в секундах), после этого времени 
+        неактивное соединение удаляется из пула. -->
+    <entry key="tomcat-1.inactive-connection-timeout">60</entry>
+    <!-- Количество соединений, создаваемых на старте. -->
+    <entry key="tomcat-1.initial-connection-count">1</entry>
+    <!-- Максимальное количество соединений к базе данных. По умолчанию 15. -->
+    <entry key="tomcat-1.maximum-connection-count">150</entry>
+    <!-- Минимальное количество соединений к базе данных. По умолчанию 5. -->
+    <entry key="tomcat-1.minimum-connection-count">1</entry>
+    <!--Время в секундах, через которое будет производиться проверка соединений. -->
+    <entry key="tomcat-1.timeout-check-interval">1</entry>
+
+    <!-- Имя пула для сервиса регистрации пользовательских сессий. -->
+    <entry key="tomcat-2.alias">app_adm</entry>
+    <!-- Драйвер для открытия соединений. с БД Postgres (сервис регистрации пользовательских сессий). Заменить SERVER,PORT на реальные-->
+    <entry key="tomcat-2.driver-url">jdbc:postgresql://{{ database_ip }}:{{ db_port}}/{{ scheme_name }}?currentSchema=rtl,public</entry>
+    <entry key="tomcat-2.factory-class">org.postgresql.Driver</entry>
+    <!-- Имя пользователя - APP_ADM.  -->
+    <entry key="tomcat-2.user">app_adm</entry>
+    <!-- Пароль пользователя (может быть зашифрован утилитой CRPWD). Заменить PASSWORD на реальный пароль пользователя, указанного выше -->
+    <entry key="tomcat-2.password">app_adm</entry>
+    <!--Таймаут для неактивных соединений в пуле (в секундах), после этого времени 
+        неактивное соединение удаляется из пула. -->
+    <entry key="tomcat-2.inactive-connection-timeout">60</entry>
+    <!-- Количество соединений, создаваемых на старте. -->
+    <entry key="tomcat-2.initial-connection-count">1</entry>
+    <!-- Максимальное количество соединений к базе данных. По умолчанию 15. -->
+    <entry key="tomcat-2.maximum-connection-count">150</entry>
+    <!-- Минимальное количество соединений к базе данных. По умолчанию 5. -->
+    <entry key="tomcat-2.minimum-connection-count">1</entry>
+    <!--Время в секундах, через которое будет производиться проверка соединений. -->
+    <entry key="tomcat-2.timeout-check-interval">1</entry>
+
+    <!-- Имя пула для системы доступа. -->
+    <entry key="tomcat-3.alias">security</entry>
+    <!-- Драйвер для открытия соединений. с БД Postgres (система доступа). Заменить SERVER,PORT на реальные-->
+<entry key="tomcat-3.driver-url">jdbc:postgresql://{{ database_ip }}:{{ db_port}}/{{ scheme_name }}?currentSchema=uadm,app,public</entry>
+<entry key="tomcat-3.factory-class">org.postgresql.Driver</entry>    <!-- Имя пользователя -UADMIN_USR. -->
+    <entry key="tomcat-3.user">uadmin_usr</entry>
+    <!-- Пароль пользователя (может быть зашифрован утилитой CRPWD). Заменить PASSWORD на реальный пароль пользователя, указанного выше -->
+    <entry key="tomcat-3.password">uadmin_usr</entry>
+    <!--Таймаут для неактивных соединений в пуле (в секундах), после этого времени неактивное соединение удаляется из пула. -->
+    <entry key="tomcat-3.inactive-connection-timeout">60</entry>
+    <!-- Количество соединений, создаваемых на старте. -->
+    <entry key="tomcat-3.initial-connection-count">1</entry>
+    <!-- Максимальное количество соединений к базе данных. По умолчанию 15. -->
+    <entry key="tomcat-3.maximum-connection-count">150</entry>
+    <!-- Минимальное количество соединений к базе данных. По умолчанию 5. -->
+    <entry key="tomcat-3.minimum-connection-count">1</entry>
+    <!--Время в секундах, через которое будет производиться проверка соединений. -->
+    <entry key="tomcat-3.timeout-check-interval">1</entry>
+
+    <!-- Имя пула метаданных. -->
+    <entry key="tomcat-4.alias">metamodel</entry>
+    <!-- Драйвер для открытия соединений. Заменить PROJECT на название проекта -->
+    <entry key="tomcat-4.driver-url">jdbc:ignite:thin://127.0.0.1:65482;schema=IBS</entry>
+    <entry key="tomcat-4.factory-class">org.apache.ignite.IgniteJdbcThinDriver</entry>
+    <!--Таймаут для неактивных соединений в пуле (в секундах), после этого времени неактивное соединение удаляется из пула.-->
+    <entry key="tomcat-4.inactive-connection-timeout">60</entry>
+    <!--  Количество соединений, создаваемых на старте. -->
+    <entry key="tomcat-4.initial-connection-count">1</entry>
+    <!-- Максимальное количество соединений к базе данных. По умолчанию 15. -->
+    <entry key="tomcat-4.maximum-connection-count">150</entry>
+    <!-- Минимальное количество соединений к базе данных. По умолчанию 5. -->
+    <entry key="tomcat-4.minimum-connection-count">1</entry>
+    <!-- Пароль пользователя (может быть зашифрован утилитой CRPWD). -->
+    <entry key="tomcat-4.password"></entry>
+    <!--Время в секундах, через которое будет производиться проверка соединений.-->
+    <entry key="tomcat-4.timeout-check-interval">1</entry>
+    <!-- Имя пользователя. -->
+    <entry key="tomcat-4.user"></entry>
+    <!-- https://jirabs.ftc.ru/browse/PLATFORM-46856 -->
+    <entry key="tomcat-4.testOnBorrow">true</entry>    
+    
+</properties>

@@ -1,0 +1,13 @@
+---
+- name: Start Nexus (daemonized by nexus script)
+  hosts: nexus
+  tasks:
+    - name: Start Nexus service
+      shell: /app/nexus/nexus/bin/nexus start
+      args:
+        chdir: /app/nexus/nexus
+      environment:
+        JAVA_HOME: "{{ java_home }}"
+        PATH: "{{ java_home }}/bin:{{ ansible_env.PATH }}"
+      register: nexus_start
+      changed_when: "'Started' in nexus_start.stdout or nexus_start.rc == 0"

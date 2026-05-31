@@ -1,0 +1,17 @@
+---
+- name: Diagnose apps via curl (with inventory)
+  hosts: apps:jobs
+  gather_facts: false
+  connection: local           
+  
+  tasks:	
+    - name: Curl and parse diag endpoint
+      shell: |
+        curl -s http://{{ inventory_hostname }}:8180/PG_NVKM_DEV_TOMCAT/diag | gawk -F';' '{print $2"\n"$14}' | head -4 | tail -3
+      register: diag_results
+      changed_when: false
+      ignore_errors: true     # ← Не останавливать плейбук, если один хост недоступен   
+    - name: Show results
+      debug:
+        msg: "Host {{ inventory_hostname }}:\n{{ diag_results.stdout }}"
+      when: diag_results.rc == 0  # ← Показывать только если запрос успешен

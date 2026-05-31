@@ -1,0 +1,25 @@
+---
+- name: Install and configure HAProxy
+  hosts: balancer
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Install HAProxy via DNF (RHEL/RED OS)
+      ansible.builtin.dnf:
+        name: haproxy
+        state: present
+        update_cache: true
+      when: ansible_pkg_mgr == "dnf"
+
+    - name: Install HAProxy via APT (Debian/Astra Linux)
+      ansible.builtin.apt:
+        name: haproxy
+        state: present
+        update_cache: true
+      when: ansible_pkg_mgr == "apt"
+
+    - name: Ensure HAProxy is started and enabled
+      ansible.builtin.service:
+        name: haproxy
+        state: started
+        enabled: true

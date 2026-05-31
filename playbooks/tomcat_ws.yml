@@ -1,0 +1,6 @@
+---
+- include: ./ws/install_tomcat.yml
+#- include: ./ws/copy_jdk_pro.yml
+- include: ./ws/prepare_tomcat.yml
+- include: ./ws/04-config_copy.yml
+- include: ./ws/05-copy_war_ws.yml

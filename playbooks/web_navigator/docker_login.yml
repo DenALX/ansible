@@ -1,0 +1,18 @@
+---
+- name: Docker login to repo.cft.ru
+  hosts: apps
+  become: yes
+
+  vars:
+    docker_registry: repo.cft.ru
+    docker_user: myuser
+    docker_token: "xxxxxxxxxxxxxxxx"
+
+  tasks:
+    - name: Login to docker registry
+      community.docker.docker_login:
+        registry_url: "{{ docker_registry }}"
+        username: "{{ docker_user }}"
+        password: "{{ docker_token }}"
+        reauthorize: true
+

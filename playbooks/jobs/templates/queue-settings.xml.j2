@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+
+    <entry key="queue-0.alias">default</entry>
+    <entry key="queue-0.cft-jms-factory-name">org.apache.activemq.jndi.ActiveMQInitialContextFactory</entry>
+    <!--entry key="queue-0.cft-jms-factory-url">tcp://bs-du-akb-apiman.bsdev.ftc.ru:61616?jms.prefetchPolicy.queuePrefetch=0</entry-->
+    <entry key="queue-0.cft-jms-factory-url">tcp://{{ aq_ip }}:61616?jms.prefetchPolicy.queuePrefetch=0</entry>
+    <entry key="queue-0.cft-jms-factory-prefix">dynamicQueues/</entry>
+    <entry key="queue-0.cft-jms-factory-connectionFactory">ConnectionFactory</entry>
+    <entry key="queue-0.cft-jms-factory-revertPriority">true</entry>
+    <entry key="queue-0.cft-jms-factory-username">admin</entry>
+    <entry key="queue-0.cft-jms-factory-password">admin</entry>
+    <entry key="queue-0.cft-jmx-url">service:jmx:rmi:///jndi/rmi://{{ aq_ip }}:11299/jmxrmi</entry>
+    <entry key="queue-0.cft-jmx-broker">{{ aq_name }}</entry>
+    <entry key="queue-0.cft-jmx-username">admin</entry>
+    <entry key="queue-0.cft-jmx-password">activemq</entry>
+
+</properties>

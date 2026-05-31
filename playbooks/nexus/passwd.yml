@@ -1,0 +1,83 @@
+---
+- name: Nexus. Debug password change.
+  hosts: nexus1  # Укажите конкретный хост
+  become: yes
+  gather_facts: no
+
+  vars:
+    nexus_host: "172.29.68.30"
+    nexus_port: 8084
+    new_password: "admin"
+    password_file: "/app/nexus/sonatype-work/nexus3/admin.password"
+
+  tasks:
+    # ─────────────────────────────────────────
+    # 1. Проверка существования файла
+    # ─────────────────────────────────────────
+    - name: Check if password file exists
+      stat:
+        path: "{{ password_file }}"
+      register: pwd_stat
+      no_log: false  # ← ПОКАЗЫВАЕМ РЕЗУЛЬТАТ
+
+    - name: Show file status
+      debug:
+        msg: 
+          - "✅ Файл найден" 
+          - "Размер: {{ pwd_stat.stat.size }} байт"
+          - "Права: {{ pwd_stat.stat.mode }}"
+      when: pwd_stat.stat.exists
+
+    - name: FAIL: File not found
+      fail:
+        msg: |
+          ❌ Файл НЕ найден: {{ password_file }}
+          
+          Это нормально, если:
+          • Пароль admin уже меняли ранее
+          • Nexus использует другой путь к sonatype-work
+          
+          Проверьте вручную:
+          $ ssh nexus1 'sudo find / -name admin.password 2>/dev/null'
+      when: not pwd_stat.stat.exists
+
+    # ─────────────────────────────────────────
+    # 2. Чтение пароля через command (проще для отладки)
+    # ─────────────────────────────────────────
+    - name: Read password from remote file
+      command: cat {{ password_file }}
+      register: pwd_raw
+      changed_when: false
+      no_log: false  # ← ПОКАЗЫВАЕМ СОДЕРЖИМОЕ (только для отладки!)
+
+    - name: Show decoded password
+      debug:
+        msg: "🔑 Текущий пароль из файла: '{{ pwd_raw.stdout | trim }}'"
+
+    # ─────────────────────────────────────────
+    # 3. Запрос к API с подробным выводом
+    # ─────────────────────────────────────────
+    - name: Call Nexus API to change password
+      uri:
+        url: "http://{{ nexus_host }}:{{ nexus_port }}/service/rest/v1/security/users/admin/change-password"
+        method: PUT
+        body: "{{ new_password }}"
+        headers:
+          Content-Type: text/plain
+        url_username: admin
+        url_password: "{{ pwd_raw.stdout | trim }}"
+        force_basic_auth: yes
+        status_code: 204,401,400,404  # ← Разрешаем разные коды для отладки
+        validate_certs: no
+        timeout: 10
+      register: api_result
+      no_log: false  # ← ПОКАЗЫВАЕМ ОТВЕТ СЕРВЕРА
+
+    - name: Show API response
+      debug:
+        msg: |
+          📡 Ответ API:
+          • Статус: {{ api_result.status }}
+          • Тело: {{ api_result.content | default('пусто') }}
+          • Сообщение: {{ api_result.msg | default('нет') }}
+          • При успешной смене пароля должен быть статус 204

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd"><properties>
+
+    <!-- настройки подключения Веб-шлюза к СП 2MCA -->
+    <entry key="server">http://{{ sp_link }}/api</entry>
+    <entry key="user">{{ webprx_usr }}</entry>
+    <entry key="password">{{ webprx_pas }}</entry>
+    <entry key="AllowUnauthorizedAccess">false</entry>
+
+    <!-- операция для получения настроек сервисов, интервал обновления настроек сервисов -->
+    <entry key="settings_name">WS_SVC:WS_GATE:SETTINGS</entry>
+    <entry key="settings_interval">300</entry> <!-- секунды -->
+
+    <!-- настройки пула соединений с СП 2MCA для обработки входящих запросов -->
+    <entry key="pool">true</entry>     <!-- использовать пулы соединений с СП 2MCA -->
+    <entry key="maxPoolSize">60</entry> <!-- максимальное количество сессий в пуле DEFAULT -->
+                                       <!-- другие пулы настраиваются в файле webproxy-pools.xml -->
+    <entry key="maxInactiveInterval">3</entry>     <!-- время до закрытия неактивных сессий с выполненной авторизацией -->
+    <entry key="maxFreeSessionWaitTime">60</entry> <!-- максимальное время ожидания свободной сессии в пуле, секунды -->
+    <entry key="maxReconnects">10</entry>          <!-- максимальное количество переподключений к СП 2MCA при выполнении одного входящего запроса -->
+
+    <!-- запускать задания для выполнения исходящих запросов -->
+    <entry key="startAsyncJobs">true</entry>
+
+    <!-- дополнительные типы содержимого запросов для передачи в прикладную операцию в виде текста, только для веб-сервисов -->
+    <!-- в прикладнную операцию в виде текста будут передаваться тела запросов с application/json, application/xml и со значениями из списка textContentTypes -->
+    <entry key="textContentTypes">application/yaml;application/some-text</entry>
+
+    <!-- таймаут для http-запросов к СП 2MCA и к внешним сервисам -->
+    <entry key="httpRequestTimeout">10</entry> <!-- секунды -->
+
+    <!-- максимальный размер файла multipart для получения в память при обработке входящего запроса -->
+    <!-- если размер полученного файла больше - то будет временно сохраняться на диск -->
+    <entry key="maxFileInMemorySize">1048576</entry> <!-- байты -->
+    <!-- максимальный размер файла multipart при обработке входящего запроса -->
+    <!-- если размер полученного файла больше - то вызывающему сервису будет отправлена ошибка -->
+    <entry key="maxFileSize">10485760</entry> <!-- байты -->
+
+    <!-- сбор и экспорт метрик в формате Openmetrics/Prometheus -->
+    <entry key="metrics">true</entry>     <!-- метрики Веб-шлюза -->
+    <entry key="metricsJVM">false</entry> <!-- метрики JVM -->
+
+    <!-- сохранение в файлы XML-документов и тел запросов при обработке входящих/исходящих запросов -->
+    <entry key="CFT_TRACE">false</entry>
+
+    <!-- другие параметры -->
+    <!-- номер Веб-шлюза - параметр для примера, в приложениях не используется -->
+    <entry key="CFT_WEBPROXY_NUM">1</entry>
+    <!-- параметры с префиксом CFT_ передаются в прикладную операцию с заголовками запроса -->
+    <!-- но кроме параметра CFT_TRACE на работу Веб-шлюза и сервисов не влияют -->
+
+</properties>

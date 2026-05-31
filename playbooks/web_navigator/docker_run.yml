@@ -1,0 +1,72 @@
+---
+- name: Run web_navigator container
+  hosts: apps
+  become: yes
+
+  vars:
+    app_dir: /opt/web_navigator
+
+  tasks:
+
+    - name: Create application directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: '0755'
+      loop:
+        - "{{ app_dir }}"
+        - "{{ app_dir }}/logs"
+
+    - name: Copy nginx.conf
+      ansible.builtin.copy:
+        src: files/nginx.conf
+        dest: "{{ app_dir }}/nginx.conf"
+        mode: '0644'
+
+    - name: Copy webapp-config.json
+      ansible.builtin.copy:
+        src: files/webapp-config.json
+        dest: "{{ app_dir }}/webapp-config.json"
+        mode: '0644'
+
+    - name: Copy certificate
+      ansible.builtin.copy:
+        src: files/web.crt
+        dest: "{{ app_dir }}/web.crt"
+        mode: '0644'
+
+    - name: Copy private key
+      ansible.builtin.copy:
+        src: files/web.key
+        dest: "{{ app_dir }}/web.key"
+        mode: '0600'
+
+    - name: Docker login
+      community.docker.docker_login:
+        registry_url: repo.cft.ru
+        username: "{{ docker_user }}"
+        password: "{{ docker_token }}"
+        reauthorize: true
+
+    - name: Pull latest image
+      community.docker.docker_image:
+        name: repo.cft.ru/web_navigator-docker-hosted/web_navigator_webapp:latest
+        source: pull
+
+    - name: Run container
+      community.docker.docker_container:
+        name: web_navigator_webapp
+        image: repo.cft.ru/web_navigator-docker-hosted/web_navigator_webapp:latest
+        state: started
+        restart_policy: unless-stopped
+
+        published_ports:
+          - "8080:443"
+
+        volumes:
+          - "{{ app_dir }}/nginx.conf:/tmp/nginx.conf"
+          - "{{ app_dir }}/webapp-config.json:/tmp/dist/config.json"
+          - "{{ app_dir }}/web.crt:/etc/ssl/certs/web.crt"
+          - "{{ app_dir }}/web.key:/etc/ssl/private/web.key"
+          - "{{ app_dir }}/logs:/var/log/nginx"
+

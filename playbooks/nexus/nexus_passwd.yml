@@ -1,0 +1,27 @@
+---
+- name: Nexus. Replace admin password.
+  hosts: nexus
+  become: yes
+  gather_facts: yes
+
+  tasks:
+    - name: Read initial admin password from remote host
+      command: cat /app/nexus/sonatype-work/nexus3/admin.password
+      register: admin_password_raw
+      changed_when: false
+      no_log: true
+
+    - name: Change admin password via API
+      uri:
+        url: 'https://172.29.68.30:8084/service/rest/v1/security/users/admin/change-password'
+        method: PUT
+        body: "admin"
+        headers:
+          Content-Type: text/plain
+        url_username: admin
+        url_password: "{{ admin_password_raw.stdout | trim }}"
+        force_basic_auth: yes
+        validate_certs: no
+        status_code: 204
+      register: v_curl
+      no_log: false

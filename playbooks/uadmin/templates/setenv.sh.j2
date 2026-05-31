@@ -1,0 +1,6 @@
+CATALINA_OPTS="-Dorg.freemarker.loggerLibrary=SLF4J -Dspring.config.additional-location={{ deploy_dir }}/config/application.properties -server -Xms{{ xms }}G -Xmx{{ xmx }}G  -Dfile.encoding=UTF8 -Dlog4j2.configurationFile={{ deploy_dir }}/config/log4j2.properties"
+
+# port=65482 должен быть прописан в poll-settings
+# max.size=1G ограничение для Ignite
+#JAVA_OPTS="-Dspring.config.additional-location=/home/sa/CFT/settings/application.properties"
+

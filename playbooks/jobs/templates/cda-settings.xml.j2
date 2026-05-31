@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<!DOCTYPE cda-configuration SYSTEM "cda-settings.dtd"><cda-configuration>
+    <!-- Полное имя класса, реализующего интерфейс ru.cft.platform.core.dao.datasource.TransactionManagerLookup, экземпляр которого выполняет поиск менеджера транзакций. -->
+    <transaction-manager-lookup-class>ru.cft.platform.core.dao.datasource.impl.XATransactionManagerLookup</transaction-manager-lookup-class>
+    <!-- Полное имя класса, реализующего интерфейс ru.cft.platform.core.dao.datasource.DataSourceLookup, экземпляр которого выполняет поиск источника данных для UCP и Proxool. -->
+    <data-source-lookup-class>ru.cft.platform.core.dao.datasource.tomcat.TomcatPoolDataSourceLookup</data-source-lookup-class>
+    <!--!Cda.connection_factory_class_COMMENT!-->
+    <connection-factory-class>ru.cft.platform.core.container.connection.ConnectionFactory</connection-factory-class>
+    <!-- Блоки баз данных. defaultDatabaseType - тип базы данных используемый по умолчанию, там где не указано явно. -->
+    <database-units defaultDatabaseType="main">
+
+        <database-unit alias="BUSINESS-DATA">
+        	<database type="main">
+        		<data-source-dbi>app_srv</data-source-dbi>
+        		<data-source-adm>app_adm</data-source-adm>
+        	</database>
+        </database-unit>
+
+        <database-unit alias="SYSTEM-DATA">
+        	<database type="main">
+        		<data-source-dbi>app_srv</data-source-dbi>
+        	</database>
+        </database-unit>
+
+        <database-unit alias="SECURITY">
+        	<database type="main">
+        		<data-source-dbi>security</data-source-dbi>
+        	</database>
+        </database-unit>
+
+        <database-unit alias="METAMODEL">
+        	<database type="main">
+        		<data-source read-only="true">metamodel</data-source>
+        	</database>            
+        </database-unit>  
+    </database-units>
+</cda-configuration>

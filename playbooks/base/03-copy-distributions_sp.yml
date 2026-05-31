@@ -1,0 +1,37 @@
+---
+- name: Распределение папок из /ansible/playbook/files по серверам
+  hosts: all
+  gather_facts: true
+#  become: yes
+#  become_method: sudo
+#  become_user: cft
+
+  vars:
+    # Источник на контроллере Ansible
+    source_base: "/app/ansible/playbooks/files/"
+    
+    # Базовая директория на целевых серверах
+    dest_base: "/app"
+    
+    # Список папок для копирования (по умолчанию для всех)
+    folders_to_copy:
+      - "jdk-pro"
+      - "tomcat"
+
+  tasks:
+    - name: Копирование папок на сервер
+      ansible.builtin.copy:
+        src: "{{ source_base }}/{{ item }}/"
+        dest: "{{ dest_base }}/{{ item }}/"
+        owner: cft
+        group: cft
+        mode: '0755'
+        remote_src: false
+
+      loop: "{{ folders_to_copy }}"  
+
+    - name: Вывод результатов
+      ansible.builtin.debug:
+        msg: "✅ {{ inventory_hostname }}: папки скопированы в {{ dest_base }}"
+
+

@@ -1,0 +1,7 @@
+---
+- include: ./uadmin/install_tomcat.yml
+- include: ./uadmin/copy_jdk_pro.yml
+- include: ./uadmin/prepare_tomcat.yml
+- include: ./uadmin/04-config_copy.yml
+- include: ./uadmin/05-copy_war_ua.yml
+

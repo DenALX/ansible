@@ -1,0 +1,15 @@
+---
+- name: Создаем пользователя cft
+  hosts: all          
+  become: true        
+  tasks:
+    - name: Создаем пользователя {{ cft_username }}
+      ansible.builtin.user:
+        name: "{{ cft_username }}"
+        # password: "{{ cft_password | password_hash('sha512') }}" # с использованием ansible-vault
+        password: "{{ 'QWEasd123!!' | password_hash('sha512') }}"
+        state: present
+        shell: /bin/bash
+        create_home: true
+        groups: sudo          # 💡 Для RHEL/CentOS/Fedora использовать "wheel"
+        append: true

@@ -1,0 +1,23 @@
+
+JAVA_HOME=/app/jdk_pro
+export JAVA_HOME
+
+CATALINA_HOME=/app/activemq
+export CATALINA_HOME
+
+cd $CATALINA_HOME
+echo CATALINA_HOME $CATALINA_HOME
+echo JAVA_HOME $JAVA_HOME
+
+CATALINA_BASE=$CATALINA_HOME
+export CATALINA_BASE
+
+export ACTIVEMQ_OPTS_MEMORY="-Xms2G -Xmx12G"
+export ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS_MEMORY -Dorg.apache.activemq.UseDedicatedTaskRunner=true -Djava.util.logging.config.file=logging.properties"
+
+echo Memory $ACTIVEMQ_OPTS_MEMORY
+echo opts $ACTIVEMQ_OPTS
+
+export ACTIVEMQ_SUNJMX_START="-Dcom.sun.management.jmxremote.port=11299 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false"
+
+/app/activemq/bin/activemq start

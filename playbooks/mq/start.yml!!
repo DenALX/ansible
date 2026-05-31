@@ -1,0 +1,35 @@
+---
+- name: Запуск ActiveMQ через start.sh
+  hosts: activemq
+  gather_facts: true
+  become: true
+  become_user: sa
+
+  tasks:
+    - name: Validate JAVA_HOME exists and contains java
+      ansible.builtin.stat:
+        path: "/app/jdk-pro/bin/java"
+      register: java_bin
+      failed_when: not java_bin.stat.exists or not java_bin.stat.executable
+
+    - name: Start ActiveMQ in background
+      ansible.builtin.shell: |
+        nohup /app/activemq/start.sh > /tmp/activemq_start.log 2>&1 &
+        echo $!
+      args:
+        executable: /bin/bash
+        chdir: /app/activemq
+        creates: /app/activemq/activemq.pid  # Заменить на реальный PID-файл, если есть
+      environment:
+        JAVA_HOME: "/app/jdk-pro"
+        PATH: "/app/jdk-pro/bin:{{ ansible_env.PATH | default('/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin') }}"
+      register: start_result
+      changed_when: start_result.rc == 0
+
+    - name: Wait for ActiveMQ to be ready (optional)
+      ansible.builtin.wait_for:
+        port: 8161  # Web Console port, или 61616 для OpenWire
+        host: 127.0.0.1
+        timeout: 120
+        delay: 5
+      ignore_errors: true  # Не останавливать плейбук, если таймаут

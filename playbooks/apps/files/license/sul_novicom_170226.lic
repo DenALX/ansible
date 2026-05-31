@@ -1,0 +1,799 @@
+<Document stan="v:sksb_1_6.2026-02-17 12-59-20.747"><dsig:Object Id="mainData" xmlns="" xmlns:dsig="http://www.w3.org/2000/01/xmldsig"><license id="5373119939" document_type="a" version="2" valid-from="2019-01-16T00:00:00" valid-to="2027-01-15T00:00:00">
+	<description> [5373119939] Список Уполномоченных Лиц для организации: "НОВИКОМ"</description>
+	<licentiates>
+		<licentiate name="Пономаренко Маргарита Александровна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Ponomarenko Margarita Aleksandrovna, O=Fizlico, L=Sochi, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2021-11-15T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+				<permission valid-from="2023-09-26T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_COPR_CFT">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+				<permission valid-from="2023-09-26T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_COPR_MT">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+				<permission valid-from="2023-09-26T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_DEMO">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+				<permission valid-from="2023-09-26T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_L-20140313">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Абилова Елена Николаевна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Abilova Elena Nikolaevna, OU=UTC 18E18E2FECC, O=Fizlico, L=Ekaterinburg, C=RU
+</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2025-06-20T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_CORP_NOVIKOM">
+					<developer>
+						<options>
+							<option id="CFT_CORP_NOVIKOM" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+				<permission valid-from="2024-03-18T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_COPR_CFT">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+				<permission valid-from="2024-03-18T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_COPR_MT">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+				<permission valid-from="2024-03-18T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_DEMO">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+				<permission valid-from="2024-03-18T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_L-20140313">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Степанищева Наталья Александровна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Stepanishheva Natalja Aleksandrovna, O=Fizlico, L=Moskva, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2010-01-01T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+				<permission valid-from="2015-02-04T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_CORP_NOVIKOM">
+					<developer>
+						<options>
+							<option id="CFT_CORP_NOVIKOM" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Мирошникова Виктория Станиславовна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Miroshnikova Viktorija Stanislavovna, OU=UTC 190C956FD81, O=Fizlico, L=Ekaterinburg, C=RU
+</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2025-06-20T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_CORP_NOVIKOM">
+					<developer>
+						<options>
+							<option id="CFT_CORP_NOVIKOM" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+				<permission valid-from="2024-09-09T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_COPR_CFT">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+				<permission valid-from="2024-09-09T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_COPR_MT">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+				<permission valid-from="2024-09-09T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_DEMO">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+				<permission valid-from="2024-09-09T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_L-20140313">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Смирнова Светлана Борисовна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Smirnova Svetlana Borisovna 15, O=Fizlico, L=Moskva, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2022-05-31T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_CORP_NOVIKOM">
+					<developer>
+						<options>
+							<option id="CFT_CORP_NOVIKOM" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+				<permission valid-from="2019-01-16T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_COPR_CFT">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+				<permission valid-from="2019-01-16T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_COPR_MT">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+				<permission valid-from="2019-01-16T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_DEMO">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+				<permission valid-from="2019-01-16T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_L-20140313">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Линдеман Мария Витальевна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Lindeman Marija Vitalevna, OU=UTC 18750F669B2, O=Fizlico, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2022-08-25T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+				<permission valid-from="2026-02-16T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_COPR_CFT">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+				<permission valid-from="2026-02-16T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_COPR_MT">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+				<permission valid-from="2026-02-16T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_DEMO">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+				<permission valid-from="2026-02-16T00:00:00" valid-to="2027-01-15T00:00:00" installation-id="NOVICOM_L-20140313">
+					<manager>
+						<installation-management/>
+						<development/>
+					</manager>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Сердюк Михаил Юрьевич" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Serdjuk Mikhail Jurevich, O=ZAO 'Centr Finansovykh Tekhnologijj', L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2010-01-01T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+				<permission valid-from="2012-09-24T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_CORP_NOVIKOM">
+					<developer>
+						<options>
+							<option id="CFT_CORP_NOVIKOM" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Отдел Поддержки Дистрибутива" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Glavnyjj tekhnolog, OU=reserved_OU_for_5_class, O=ZAO CFT, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Common 1 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2010-01-01T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Андреева Елена Александровна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Serzhantova_2 Elena Aleksandrovna, O=ZAO 'Centr Finansovykh Tekhnologijj', L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2016-12-06T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Копли Екатерина Ивановна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Kopli Ekaterina Ivanovna, OU=UTC 186BB83C50B, O=Fizlico, L=Moskva, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2023-03-16T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Легкий Станислав Александрович" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Legkijj Stanislav Aleksandrovich_, O=Fizlico, L=Moskva, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2025-08-07T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Стрюковский Николай Сергеевич" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Strjukovskijj Nikolajj1 Sergeevich, O=Fizlico, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2011-06-01T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Дежурный инженер (подписание хранилищ)" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Dezhurnyjj Inzhener Soprovozhdenija, O=CFT, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2011-06-01T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+				<permission valid-from="2012-09-24T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_CORP_NOVIKOM">
+					<developer>
+						<options>
+							<option id="CFT_CORP_NOVIKOM" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Лимонова Виктория Александровна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Limonova Viktorija Aleksandrovna, OU=otdel, O=Fizlico, L=Moskva, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2012-02-10T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Фомина Мария Александровна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Judina Marija Aleksandrovna, O=Fizlico, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2012-10-29T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Сервис подписания хранилищ" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Serdjuk Mikhail Jurevich, O=ZAO CFT podpisanie khranilishh, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2013-01-15T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+				<permission valid-from="2013-01-15T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_CORP_NOVIKOM">
+					<developer>
+						<options>
+							<option id="CFT_CORP_NOVIKOM" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Николаенко Екатерина Ивановна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Nikolaenko Ekaterina Ivanovna, O=Fizlico, L=Moskva, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2014-11-17T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Техническая Учетная Запись CI/CD" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Tekhnicheskaja Uchetnaja Zapis CI CD, OU=UTC 1967BE29263, O=Fizlico, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2025-12-16T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Рекута Ольга Александровна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Rekuta Olga Aleksandrovna, O=Fizlico, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2015-12-17T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+				<permission valid-from="2016-11-30T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_CORP_NOVIKOM">
+					<developer>
+						<options>
+							<option id="CFT_CORP_NOVIKOM" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Ивчатова Ольга Михайловна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Ivchatova Olga Mikhajjlovna, OU=UTC 193435F3BAA, O=Fizlico, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2024-11-19T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Чешкова Екатерина Игоревна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Cheshkova Ekaterina Igorevna, OU=UTC 1929F4EB409, O=Fizlico, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2024-11-19T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Ноженкова Ирина Владимировна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Nozhenkova Irina Vladimirovna, OU=UTC 18F15488F2A, O=Fizlico, L=Moskva, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2017-11-28T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+				<permission valid-from="2017-11-28T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_CORP_NOVIKOM">
+					<developer>
+						<options>
+							<option id="CFT_CORP_NOVIKOM" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Сетянов Виталий Андреевич" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Setjanov Vitalijj Andreevich, O=CFT, L=Sankt-Peterburg, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2017-12-14T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Отдел Поддержки Дистрибутива_Город" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Glavnyjj tekhnolog City, O=ZAO CFT, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2018-07-05T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Пирожкова Елена Анатольевна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Pirozhkova Elena Anatolevna_23, O=Fizlico, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2019-01-31T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+				<permission valid-from="2019-03-29T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_CORP_NOVIKOM">
+					<developer>
+						<options>
+							<option id="CFT_CORP_NOVIKOM" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Рыжова Алеся Олеговна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Ryzhovaaaa Alesjajaja Olegovnaaa, O=Fizlico, L=Moskva, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2019-01-31T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Ефимова Екатерина Константиновна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Efimova Ekaterina Konstantinovna, OU=UTC 18C1A5A7407, O=Fizlico, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2019-12-03T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Сервис подписывания хранилищ" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Servis Podpisyvanija Khranilishh_Rekuta, O=Fizlico, L=Moskva, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2019-12-12T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+				<permission valid-from="2019-12-12T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_CORP_NOVIKOM">
+					<developer>
+						<options>
+							<option id="CFT_CORP_NOVIKOM" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Рыженьких Екатерина Юрьевна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Ryzhenkikh Ekaterina Jurevna, O=ZAO CFT, L=Moskva, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2019-12-11T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Курзыкина Оксана Сергеевна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Kurzykina Oksana Sergeevna, O=Fizlico, L=Rostov-na-Donu, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2020-12-04T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+				<permission valid-from="2020-12-04T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_CORP_NOVIKOM">
+					<developer>
+						<options>
+							<option id="CFT_CORP_NOVIKOM" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Колесниченко Анна Николаевна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Kolesnichenko Anna Nikolaevna, OU=UTC 189F9121995, O=Fizlico, L=Rostov-na-Donu, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2023-08-17T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Королев Максим Сергеевич" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Korolev Maksim Sergeevich, O=Fizlico, L=Moskva, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2021-10-28T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Федченко Дарья Васильевна" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Fedchenko Darja Vasilevna1, O=Fizlico, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2021-12-23T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CFT_BANK_2MCA">
+					<developer>
+						<options>
+							<option id="CFT_BANK_2MCA" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Лисовой Анатолий Владимирович" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=core technologist, OU=reserved_OU_for_5_class, O=FTC, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Common 1 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2010-06-25T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CORE">
+					<developer>
+						<options>
+							<option id="CORE" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+				<permission valid-from="2011-07-12T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CORE_MT">
+					<developer>
+						<options>
+							<option id="CORE_MT" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Чесноков Александр Викторович" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Chesnokov Aleksandr Viktorovich2, O=Fizlico, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2020-08-26T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CORE">
+					<developer>
+						<options>
+							<option id="2MCA.WEBPROXY" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Каблуков Александр Иванович" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Kablukov Aleksandr Ivanovich, O=Fizlico, L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2021-01-01T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CORE">
+					<developer>
+						<options>
+							<option id="CORE.MISC_APPS" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+		<licentiate name="Каблуков Александр Иванович" company="НОВИКОМ">
+			<certificate>
+				<subject-dn>CN=Kablukoff Aleksandr Ivanovich, O=ZAO 'CFT', L=Novosibirsk, C=RU</subject-dn>
+				<issuer-dn>CN=Class 2 CA, O=Center of Financial Technologies, C=RU</issuer-dn>
+			</certificate>
+ 			<permissions>
+				<permission valid-from="2022-08-24T00:00:00" valid-to="2027-01-15T00:00:00" application-id="CORE">
+					<developer>
+						<options>
+							<option id="CORE.MISC_APPS" usage="2"/>
+						</options>
+						<maintain-application/>
+					</developer>
+				</permission>
+			</permissions>
+		</licentiate>
+	</licentiates>
+</license></dsig:Object><Manifest Id="metaData"><Reference URI="#mainData"><Transforms><Transform Algorithm="http://www.w3.org/TR/1999/WD-xml-c14n-19991115"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/01/xmldsig/md5"/><DigestValue>uepJbv7BNq/xaip2bwEKQw==</DigestValue></Reference></Manifest><Signature Id="Sig1" xmlns="http://www.w3.org/2000/01/xmldsig/"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/1999/WD-xml-c14n-19991115"/><SignatureMethod Algorithm="http://www.w3.org/2000/01/xmldsig/rsa-sha1"/><Reference URI="#metaData"><Transforms><Transform Algorithm="http://www.w3.org/TR/1999/WD-xml-c14n-19991115"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/01/xmldsig/md5"/><DigestValue>8tV/xxJYFPa0mCBNTXtqrg==</DigestValue></Reference><Reference URI="#Obj1"><Transforms><Transform Algorithm="http://www.w3.org/TR/1999/WD-xml-c14n-19991115"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/01/xmldsig/md5"/><DigestValue>BCZuUWPn+5IG8b/ivUgujQ==</DigestValue></Reference></SignedInfo><SignatureValue>HKwV8o3p1/hc83wNLLchJ4JxYuYRQsKaz3zUGxmuD16hyMoTMIQ5wkx0VCnpdXWKkYvLWSjRE39HMyhl1dOkNOuj1li7OXD8CB+e7nsPcLfQS0RHY9Gg4nZSgGf7LhVzi1grd/DfKowOjGfcQLRLUM8bx+eYGD8Cu95uf18kC1M=</SignatureValue><KeyInfo><X509Data><X509SubjectName>CN=manager authority, OU=reserved_OU_for_5_class, O=CFT, L=Novosibirsk, C=RU</X509SubjectName><X509Certificate>MIICajCCAdOgAwIBAgIDBewxMA0GCSqGSIb3DQEBBQUAME4xCzAJBgNVBAYTAlJVMSkwJwYDVQQKEyBDZW50ZXIgb2YgRmluYW5jaWFsIFRlY2hub2xvZ2llczEUMBIGA1UEAxMLQ29tbW9uIDEgQ0EwHhcNMjMwOTE0MDc0ODE2WhcNMjcwOTEzMDc0ODE2WjCBhjELMAkGA1UEBhMCUlUxFDASBgNVBAcTC05vdm9zaWJpcnNrMQwwCgYDVQQKEwNDRlQxNzA1BgNVBAseLgByAGUAcwBlAHIAdgBlAGQAXwBPAFUAXwBmAG8AcgBfADUAXwBjAGwAYQBzAHMxGjAYBgNVBAMTEW1hbmFnZXIgYXV0aG9yaXR5MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC6030qJjGrLtkZK+lM3syjqwbnGfmzUoXu6c3NbiF8qWgPIph50EN4pjrBMwmovswGl4W1ijhIXcIXHPIblttDd9Zh3uTYRUyo1CQdmDq7RKNIyUwRhntkTn2pgXS2z2NL5iYHtT9WKJPqFUM0sznaTTMX/zUnlDlIWDmGY5wSQQIDAQABox0wGzAZBglghkgBhvhCAQ0EDBYKRlRDOlNDPTEsMTANBgkqhkiG9w0BAQUFAAOBgQBr4ujFQv4LHEahO+XHO/1x5Z74OtnPLj9obWyqB15rSxp5tHXYDlezJrSGdYnqbkHO23WNoAks5Ww25a9suEC6g8T/JdV7o+RElD21nrF+xdNp4/qVp+00f1Rnz8hebCua3FQsl2UE8EWwdQs12nOrxTCnplc7ADzqekRhxBYRUA==</X509Certificate></X509Data></KeyInfo><dsig:Object Id="Obj1" xmlns="" xmlns:dsig="http://www.w3.org/2000/01/xmldsig"><SignatureProperties><SignatureProperty><date>2026-02-17</date><time>05:59:20.766</time><ranumber>nY78b3qEVNKHXA==</ranumber><version>1,18,0,0</version></SignatureProperty></SignatureProperties></dsig:Object></Signature></Document> 

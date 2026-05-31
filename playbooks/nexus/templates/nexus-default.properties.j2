@@ -1,0 +1,20 @@
+## DO NOT EDIT - CUSTOMIZATIONS BELONG IN $data-dir/etc/nexus.properties
+##
+# Jetty section
+application-port=8081
+application-host=0.0.0.0
+application-port-ssl=8084
+ssl.etc=/app/nexus/nexus/etc/ssl
+ssl.keystore.path=/app/nexus/nexus/etc/ssl/keystore.jks
+ssl.keystore.password=123321
+ssl.key.password=123321
+
+nexus-args=${jetty.etc}/jetty.xml,${jetty.etc}/jetty-http.xml,${jetty.etc}/jetty-https.xml,${jetty.etc}/jetty-requestlog.xml
+nexus-context-path=/
+
+# Nexus section
+nexus-edition=nexus-pro-edition
+nexus-features=\
+ nexus-pro-feature
+
+nexus.hazelcast.discovery.isEnabled=true

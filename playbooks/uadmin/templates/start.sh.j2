@@ -1,0 +1,17 @@
+#!/bin/bash
+
+export JAVA_HOME="{{ java_home }}"
+export PATH="$JAVA_HOME/bin:$PATH"
+
+export LANG=ru_RU.UTF-8
+#JDK_JAVA_OPTIONS для 11 JAVA
+JDK_JAVA_OPTIONS="$JDK_JAVA_OPTIONS --illegal-access=warn"
+JDK_JAVA_OPTIONS="$JDK_JAVA_OPTIONS --add-opens=jdk.management/com.sun.management.internal=ALL-UNNAMED"
+JDK_JAVA_OPTIONS="$JDK_JAVA_OPTIONS -XX:+IgnoreUnrecognizedVMOptions"
+export JDK_JAVA_OPTIONS
+
+export CATALINA_BASE="{{ catalina }}/BASE"
+export CATALINA_HOME="{{ catalina }}/HOME"
+export CATALINA_PID="$CATALINA_BASE/logs/tomcat.pid"
+export CATALINA_OPTS
+exec $CATALINA_HOME/bin/catalina.sh start

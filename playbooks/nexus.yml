@@ -1,0 +1,27 @@
+---
+- name: Import Nexus installation playbook
+  import_playbook: ./nexus/nexus_install.yml
+
+- name: Import Nexus SSL configuration
+  import_playbook: ./nexus/nexus_ssl.yml
+
+- name: Import Nexus config copy
+  import_playbook: ./nexus/nexus_copy_config.yml
+
+- name: Import Nexus systemd start
+  import_playbook: ./nexus/nexus_systemd_start.yml
+
+- name: Ожидание полного запуска Nexus
+  hosts: nexus  # Укажите вашу группу хостов
+  gather_facts: no
+  tasks:
+    - name: Ожидание полного запуска Nexus
+      pause:
+        minutes: 1
+      delegate_to: localhost  # Пауза выполняется на управляющей машине
+
+- name: Import Nexus password change
+  import_playbook: ./nexus/nexus_passwd.yml
+
+- name: Import Nexus repo and user creation
+  import_playbook: ./nexus/nexus_create_repo_user.yml

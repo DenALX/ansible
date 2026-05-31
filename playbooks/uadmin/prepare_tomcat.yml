@@ -1,0 +1,115 @@
+---
+- name: Prepare Tomcat HOME/BASE structure (idempotent)
+  hosts: uadmin
+  gather_facts: true
+
+  vars:
+    tomcat_home: "{{ catalina }}/HOME"
+    tomcat_base: "{{ catalina }}/BASE"
+
+  tasks:
+    - name: Ensure HOME structure exists
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: '0755'
+      loop:
+        - "{{ tomcat_home }}"
+        - "{{ tomcat_home }}/bin"
+        - "{{ tomcat_home }}/lib"
+
+    - name: Ensure BASE structure exists
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: '0755'
+      loop:
+        - "{{ tomcat_base }}"
+        - "{{ tomcat_base }}/bin"
+        - "{{ tomcat_base }}/conf"
+        - "{{ tomcat_base }}/logs"
+        - "{{ tomcat_base }}/temp"
+        - "{{ tomcat_base }}/webapps"
+        - "{{ tomcat_base }}/work"
+
+    - name: Check source dirs (HOME)
+      ansible.builtin.stat:
+        path: "{{ catalina }}/{{ item }}"
+      loop:
+        - bin
+        - lib
+      register: home_src
+
+    - name: Copy bin and lib to HOME
+      ansible.builtin.copy:
+        src: "{{ catalina }}/{{ item.item }}"
+        dest: "{{ tomcat_home }}/"
+        remote_src: true
+      when: item.stat.exists
+      loop: "{{ home_src.results }}"
+
+    - name: Remove original bin/lib after copy
+      ansible.builtin.file:
+        path: "{{ catalina }}/{{ item.item }}"
+        state: absent
+      when: item.stat.exists
+      loop: "{{ home_src.results }}"
+
+    - name: Check runtime dirs
+      ansible.builtin.stat:
+        path: "{{ catalina }}/{{ item }}"
+      loop:
+        - conf
+        - logs
+        - temp
+        - webapps
+        - work
+      register: base_src
+
+    - name: Copy runtime dirs to BASE
+      ansible.builtin.copy:
+        src: "{{ catalina }}/{{ item.item }}"
+        dest: "{{ tomcat_base }}/"
+        remote_src: true
+      when: item.stat.exists
+      loop: "{{ base_src.results }}"
+
+    - name: Remove original runtime dirs
+      ansible.builtin.file:
+        path: "{{ catalina }}/{{ item.item }}"
+        state: absent
+      when: item.stat.exists
+      loop: "{{ base_src.results }}"
+
+    - name: Remove unnecessary webapps content
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop:
+        - "{{ tomcat_base }}/webapps/docs"
+        - "{{ tomcat_base }}/webapps/examples"
+
+    - name: Copy tomcat-juli.jar (idempotent)
+      ansible.builtin.copy:
+        src: "{{ tomcat_home }}/bin/tomcat-juli.jar"
+        dest: "{{ tomcat_base }}/bin/tomcat-juli.jar"
+        remote_src: true
+        mode: '0644'
+
+    - name: Create setenv.sh
+      ansible.builtin.template:
+        src: setenv.sh.j2
+        dest: "{{ tomcat_base }}/bin/setenv.sh"
+        mode: '0755'
+
+    - name: Create start.sh
+      ansible.builtin.template:
+        src: start.sh.j2
+        dest: "{{ catalina }}/start.sh"
+        mode: '0755'
+
+    - name: Create stop.sh
+      ansible.builtin.template:
+        src: stop.sh.j2
+        dest: "{{ catalina }}/stop.sh"
+        mode: '0755'

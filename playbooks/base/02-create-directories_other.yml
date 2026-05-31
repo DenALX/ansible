@@ -1,0 +1,31 @@
+---
+- name: Create directories /fio /app 
+  hosts: fio_nfs,nexus
+  become: yes
+  become_method: sudo
+#  become_user: sa
+  gather_facts: true
+
+  tasks:
+    - name: Create /fio directory
+      file:
+        path: /fio
+        state: directory
+        mode: '0755'
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+      register: fio_dir
+
+    - name: Create /app directory
+      file:
+        path: /app
+        state: directory
+        mode: '0755'
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+      register: app_dir
+
+    - name: Display created directories
+      debug:
+        msg: "Created: {{ item.path }} (changed: {{ item.changed }})"
+      loop: "{{ [fio_dir, app_dir] }}"

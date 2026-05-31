@@ -1,0 +1,29 @@
+---
+- name: Остановка ActiveMQ
+  hosts: all
+  gather_facts: false
+#  become: yes
+#  become_user: cft
+  tasks:
+    - name: Stop ActiveMQ
+      environment:
+        JAVA_HOME: "{{ java_home }}"
+        PATH: "{{ java_home }}/bin:{{ ansible_env.PATH }}"
+      command: "{{ activemq_pwd }}/stop.sh"
+      register: stop_result
+      ignore_errors: yes
+
+    - name: Wait for ActiveMQ to stop
+      wait_for:
+        timeout: 30
+      delegate_to: localhost
+      run_once: true
+
+    - name: Check for remaining Java processes
+      shell: "ps aux | grep -i '[j]ava.*{{ activemq_pwd }}' | wc -l"
+      register: java_processes
+      changed_when: false
+
+    - name: Show Java processes count
+      debug:
+        msg: "Осталось процессов Java: {{ java_processes.stdout }}"

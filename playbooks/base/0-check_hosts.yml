@@ -1,0 +1,6 @@
+- name: Проверка доступности серверов
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Ping всех хостов
+      ansible.builtin.ping:

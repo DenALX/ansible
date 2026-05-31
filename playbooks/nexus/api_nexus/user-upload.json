@@ -1,0 +1,9 @@
+{
+  "userId": "upload",
+  "firstName": "Upload",
+  "lastName": "Service",
+  "emailAddress": "upload@example.com",
+  "password": "123321",
+  "status": "active",
+  "roles": ["upload"]
+}

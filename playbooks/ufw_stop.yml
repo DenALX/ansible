@@ -1,0 +1,22 @@
+---
+- name: Stop and disable firewall
+  hosts: all
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: "Stop and disable firewalld (if rpm/yum/dnf exists)"
+      ansible.builtin.service:
+        name: firewalld
+        state: stopped
+        enabled: false
+      when: ansible_pkg_mgr in ['yum', 'dnf', 'rpm']
+      ignore_errors: true
+
+    - name: "Stop and disable ufw (if apt/dpkg exists)"
+      ansible.builtin.service:
+        name: ufw
+        state: stopped
+        enabled: false
+      when: ansible_pkg_mgr in ['apt', 'dpkg']
+      ignore_errors: true

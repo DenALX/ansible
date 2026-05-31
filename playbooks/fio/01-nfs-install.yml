@@ -1,0 +1,30 @@
+---
+- name: NFS install and setting
+  hosts: fio
+  become: yes
+  tasks:
+    - name: Установка nfs-kernel-server
+      apt:
+        name: nfs-kernel-server
+        state: present
+        update_cache: yes
+
+    - name: Настройка /etc/exports
+      lineinfile:
+        path: /etc/exports
+        line: "{{ nfs_local_path }} {{ nfs_param }}"
+        regexp: "^{{ nfs_local_path }}\\s"
+        create: yes
+        state: present
+      notify: Перечитать экспорты NFS
+
+    - name: Запуск и включение служб NFS
+      systemd:
+        name: nfs-server
+        state: started
+        enabled: yes
+
+  handlers:
+    - name: Перечитать экспорты NFS
+      command: exportfs -ra
+      changed_when: false

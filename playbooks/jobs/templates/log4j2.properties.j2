@@ -1,0 +1,124 @@
+name=log4j2.properties
+appenders = console
+monitorInterval=10
+
+#uncomment to log in console and file
+#appenders = console, file
+
+rootLogger.level = ERROR
+rootLogger.appenderRefs = stdout
+rootLogger.appenderRef.stdout.ref = STDOUT
+#uncomment to log in file
+#rootLogger.appenderRef.file.ref = LOGFILE
+
+appender.console.type = Console
+appender.console.name = STDOUT
+appender.console.layout.type = PatternLayout
+appender.console.layout.pattern = [%-5level] [%tid] %d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %c{4} - %msg%n
+
+#uncomment to log in file
+#property.filename = logs
+#
+#appender.file.type = File
+#appender.file.name = LOGFILE
+#appender.file.fileName=${filename}/propertieslogs.log
+#appender.file.layout.type=PatternLayout
+#appender.file.layout.pattern=[%-5level] %d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %c{1} - %msg%n
+#
+#loggers=file
+#logger.file.name=LOGFILE
+#logger.file.level = INFO
+#logger.file.appenderRefs = file
+#logger.file.appenderRef.file.ref = LOGFILE
+
+#loggers = platform1, platform2, platform3, platform4, platform5
+
+
+logger.platform1.name = org.hibernate.cache.ehcache.AbstractEhcacheRegionFactory
+logger.platform1.level = ERROR
+
+logger.platform2.name = org.hibernate.cache.ehcache.internal.strategy.EhcacheAccessStrategyFactoryImpl
+logger.platform2.level = ERROR
+
+logger.platform3.name = org.hibernate.engine.internal.StatefulPersistenceContext
+logger.platform3.level = ERROR
+
+logger.platform4.name = org.hibernate.engine.jdbc.spi.SqlExceptionHelper
+logger.platform4.level = OFF
+
+logger.platform5.name = org.hibernate.proxy.pojo.javassist.JavassistLazyInitializer
+logger.platform5.level = OFF
+
+logger.platform6.name = org.hibernate.type.BasicTypeRegistry
+logger.platform6.level = OFF
+
+
+# uncomment to log just the SQL
+#logger.hibernatesql.name = org.hibernate.SQL
+#logger.hibernatesql.level = DEBUG
+
+# uncomment to log JDBC bind parameters 
+#logger.hibernatetype.name = org.hibernate.type
+#logger.hibernatetype.level = TRACE
+
+#logger.hibernatesqlbe.name = org.hibernate.type.descriptor.sql.BasicExtractor
+#logger.hibernatesqlbe.level = ERROR
+
+#logger.hibernatesqlnt.name = org.hibernate.type.NullableType
+#logger.hibernatesqlnt.level = ERROR
+
+# uncomment to log hibernate event
+#logger.hibevent.name = ru.cft.platform.business.runtime.hibernate.HibernateEventManager
+#logger.hibevent.level = DEBUG
+
+# uncomment to log pipe
+#logger.pipe.name = ru.cft.platform.postgre.runtime.pipe.FilesManager
+#logger.pipe.level = TRACE
+
+# uncomment to log session service
+#logger.session.name = ru.cft.platform.postgre.runtime.service.oracle.CoreSessionService
+#logger.session.level = TRACE
+#
+#logger.session2.name = ru.cft.platform.postgre.runtime.service.oracle.CoreConnection
+#logger.session2.level = TRACE
+#
+#logger.session3.name = ru.cft.platform.core.container.connection.ConnectionCloseDelayService
+#logger.session3.level = TRACE
+
+# uncomment to log dynamic PLP
+#logger.dplp.name = ru.cft.platform.business.runtime.dynamic.DynamicPLPImpl
+#logger.dplp.level = DEBUG
+
+# uncomment to log timing info
+#logger.timing.name = ru.cft.platform.core.container.util.TimingListener
+#logger.timing.level = DEBUG
+
+# uncomment to log methods validation, implementation
+#logger.methods.name = ru.cft.platform.business.runtime.method.MethodAdapter
+#logger.methods.level = DEBUG
+
+# uncomment to log cache activity
+#logger.hcache.name = org.hibernate.cache
+#logger.hcache.level = DEBUG
+
+# uncomment to log MT steps
+#logger.mt.name = ru.cft.platform.sat.player.Player
+#logger.mt.level = DEBUG
+
+# uncomment to log requests and responses verbatim
+#logger.webapi.name = ru.cft.platform.web.api.WebAPIServlet
+#logger.webapi.level = TRACE
+#
+#logger.webapi2.name = ru.cft.platform.web.api.WebApiResource
+#logger.webapi2.level = TRACE
+
+# TODO
+#logger.binds.name = ru.cft.platform.business.runtime.method.binding.BindingManager
+#logger.binds.level = TRACE
+
+# uncomment to log protocol debug
+#logger.reqs.name = ru.cft.platform.web.api.protocol.StandaloneRequest
+#logger.reqs.level = DEBUG
+
+logger.runtime.name = ru.cft.platform.business.app.runtime.LOG4J2_LIB
+logger.runtime.level = OFF

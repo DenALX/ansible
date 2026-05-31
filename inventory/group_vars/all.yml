@@ -1,0 +1,129 @@
+# Переменные применяются ко всем хостам из инвентаря
+#cft_username: "cft"                     # Имя системного пользователя (вынесено в переменную для гибкости)
+#cft_password: "{{ vault_cft_password }}"# Ссылка на пароль из Vault (расшифруется автоматически при запуске)
+#dir_owner: "cft"                        # Владелец создаваемых каталогов
+#dir_group: "cft"                        # Группа создаваемых каталогов
+####Общие настройки####
+#Владелец
+owner_user: "sa"
+#Группа
+owner_group: "sa"
+dir_mode: "0755"
+# Базовый каталог софта
+deploy_dir: "/app"
+#Путь до папки томкат
+catalina: "/app/tomcat"
+#Путь до джава
+java_home: "/app/jdk_pro"
+
+
+####Установка и настройка нексуса####
+archive_src_nx: "files/nexus-3.70.4-02-java11-unix.tar.gz"
+base_dir_nx: "nexus"
+old_app_dir_nx: "nexus-3.70.4-02"
+new_app_dir_nx: "nexus"
+#------------------------------------------------------------------------------
+#api nexus
+nexus_url: "https://172.29.68.30:8084"
+nexus_api_path: "/service/rest/v1"
+nexus_user: "admin"
+nexus_password: "admin"  
+nexus_auth: "{{ nexus_user }}:{{ nexus_password }}"
+nexus_headers:
+Content-Type: "application/json"
+Accept: "application/json"
+#-----------------------------------------------------------------------------
+####Установка и настройа mq####
+archive_src_mq: "files/apache-activemq-5.18.7-bin.tar.gz"
+final_dir_name_mq: "activemq"
+activemq_pwd: "/app/activemq"
+#-----------------------------------------------------------------------------
+####Настройки для NFS#####
+#Владелец папки nfs
+#nfs_owner: "sa"
+#Путь до nfs на кленте 
+nfs_local_path: "/fio"
+#Путь до nfs на сервере fio nfs
+nfs_remote_path: "/fio"
+#Параметры монтирования nfs для сервера
+nfs_param: "*(rw,nohide,all_squash,no_subtree_check)"
+#Адрес nfs сервера для клиентов
+nfs_server: 172.29.68.29
+#Параметры монтирования для клиентов
+nfs_mount_opts: "rw,bg,hard,rsize=32768,wsize=32768,tcp,actimeo=0,vers=3,timeo=600"
+
+
+      ####Копирование приложений и варника####
+  ##install_po##
+# Путь к архиву на контроллере
+archive_src_tmct: "files/apache-tomcat-9.0.118.tar.gz"
+#Итоговое имя папки томкат
+final_dir_name_tmct: "tomcat"
+
+ ##copy_jdk_pro##
+# Путь к архиву на контроллере
+archive_src_jdk: "files/axiomjdk-jdk-pro11.0.25+11-linux-amd64.tar.gz"
+# Итоговое имя папки
+final_dir_name_jdk: "jdk_pro"
+
+ ##copy war##
+#Имя варника
+war_name: "files/war/PG_NVKM_DEV_TOMCAT.war"
+war_name_ua: "files/useradmin-1.0.31.war"
+      ####Переменные конфигов####
+
+ ##application.properties и pool-settings##
+#IP базы
+database_ip: "172.29.68.33"
+#Порт подключения в базе
+db_port: "5432"
+#Имя схемы, для строки подключения
+scheme_name: "cft_db"
+#Ссылка на СП для юзер админа без http
+sp_link: "172.29.68.26:8080/PG_NVKM_DEV_TOMCAT"
+#Пользователь для юззер админа
+uauser: "uadmin_usr"
+#Пароль для юзерадмина
+uapass: "uadmin_usr"
+
+ ##settings##
+#Путь до stdio.home_path fio
+fiohome: "/fio/novikom"
+#ПУть до stdio.temp_path fio
+fiotmp: "/tmp"
+#Название файла lic.installation
+lic_inst: "lic_Novicom_demo_040526.lic"
+#Название файла lic.sul
+lic_sul: "sul_novicom_170226.lic"
+#Название файла lic.applications-1
+lic_app1: "cft_bank.xsap"
+#Название файла lic.applications-2
+lic_app2: "core.xsap"
+
+ ##queue-settings##
+#Адрес брокера сообщений
+aq_ip: "1.1.1.1"
+#Название очереди
+aq_name: "mq_nvk"
+#Значение queue-0.cft-jms-factory-username
+jms_user: "admin"
+#Значение queue-0.cft-jms-factory-password
+jms_pas: "admin"
+#Значение queue-0.cft-jmx-username
+jmx_user: "admin"
+#Значение queue-0.cft-jmx-password
+jmx_pas: "activemq"
+
+ ##setenv.sh##
+#Минимальное количество оперативной памяти в гигабайтах для java 
+xms: 2
+#Максимальное количество оперативной памяти в гигабайтах для java
+xmx: 24
+
+ ##webproxy-settings##
+#Пользователь для веб прокси
+webprx_usr: "uadmin_usr"
+#Пароль для веб прокси
+webprx_pas: "uadmin_usr"
+#Название вар веб шлюза
+war_name_ws: "webproxy.war"

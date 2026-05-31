@@ -1,0 +1,38 @@
+name=log4j2.properties
+# root logger settings
+appenders = console, file
+rootLogger.level = INFO
+rootLogger.appenderRefs = stdout
+rootLogger.appenderRef.stdout.ref = STDOUT
+rootLogger.appenderRef.file.ref = LOGFILE
+# console appender settings
+appender.console.type = Console
+appender.console.name = STDOUT
+appender.console.layout.type = PatternLayout
+appender.console.layout.pattern = [%-5level] %d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %c{1} - %msg%n
+# logfile appender settins
+property.logdir = logs
+appender.file.type = File
+appender.file.name = LOGFILE
+appender.file.fileName = ${logdir}/webproxy.log
+appender.file.layout.type = PatternLayout
+appender.file.layout.pattern = [%-5level] %d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %c {1} - %msg%n
+#
+loggers = wp1, wp2, wp3, wp4, wp5, wp6, wp7, wp8
+logger.wp1.name = ru.cft.platform.web.proxy.WebProxyServlet
+logger.wp1.level = INFO
+logger.wp2.name = ru.cft.platform.web.context.WebProxyRequest
+logger.wp2.level = INFO
+logger.wp3.name = ru.cft.platform.web.context.WebProxyResponse
+logger.wp3.level = INFO
+logger.wp4.name = ru.cft.platform.web.api.WebProxySessionListener
+logger.wp4.level = INFO
+logger.wp5.name = ru.cft.platform.web.job.ProcessManager
+logger.wp5.level = INFO
+logger.wp6.name = ru.cft.platform.web.job.AsyncJob
+logger.wp6.level = INFO
+logger.wp7.name = ru.cft.platform.web.proxy.util.JSessionPool
+logger.wp7.level = INFO
+logger.wp8.name = ru.cft.platform.web.proxy.util.Utils
+logger.wp8.level = INFO
+

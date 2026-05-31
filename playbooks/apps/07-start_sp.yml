@@ -1,0 +1,32 @@
+---
+- name: Запуск start.sh в фоне
+  hosts: apps
+#  gather_facts: false
+#  become: no 
+
+  tasks:
+    - name: Start Tomcat
+      ansible.builtin.command: |
+        setsid {{ catalina }}/start.sh > /dev/null 2>&1 < /dev/null &
+#       nohup "{{ catalina }}/start.sh" > /dev/null 2>&1 &
+#       cmd: "{{ catalina }}/start.sh"
+#      async: 30
+#      poll: 0
+
+#      ansible.builtin.command: "{{ catalina }}/start.sh"
+#      environment:
+#        JAVA_HOME: "{{ java_home }}"
+#        PATH: "$JAVA_HOME/bin:$PATH"
+#        JAVA_HOME: "{{ java_home }}"
+#        PATH: "{{ java_home }}/bin:{{ ansible_env.PATH }}"
+#      command: nohup "{{ catalina }}/start.sh"
+#  tasks:
+#    - name: Start Tomcat
+#      become: yes
+#      become_user: cft
+      environment:
+        JAVA_HOME: "/app/jdk_pro"
+        PATH: "/app/jdk_pro/bin:{{ ansible_env.PATH }}"
+#      command: nohup "/app/tomcat/start.sh"
+
+

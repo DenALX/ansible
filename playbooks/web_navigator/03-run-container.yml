@@ -1,0 +1,36 @@
+---
+- name: Run web navigator container
+  hosts: apps
+  become: yes
+
+  vars:
+
+    app_dir: /opt/web_navigator
+
+    image_name: repo.cft.ru/web_navigator-docker-hosted/web_navigator_webapp:latest
+
+  tasks:
+
+    - name: Pull docker image
+      community.docker.docker_image:
+        name: "{{ image_name }}"
+        source: pull
+
+    - name: Run container
+      community.docker.docker_container:
+        name: web_navigator_webapp
+        image: "{{ image_name }}"
+
+        state: started
+        restart_policy: unless-stopped
+
+        published_ports:
+          - "8080:443"
+
+        volumes:
+          - "{{ app_dir }}/nginx.conf:/tmp/nginx.conf"
+          - "{{ app_dir }}/webapp-config.json:/tmp/dist/config.json"
+          - "{{ app_dir }}/ssl/web.crt:/etc/ssl/certs/web.crt"
+          - "{{ app_dir }}/ssl/web.key:/etc/ssl/private/web.key"
+          - "{{ app_dir }}/logs:/var/log/nginx"
+

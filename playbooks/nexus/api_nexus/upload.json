@@ -1,0 +1,29 @@
+{
+  "id": "upload",
+  "name": "upload",
+  "description": "Role for uploading artifacts to maven2 repositories: cft, libs, pdt, schemas, repo",
+  "privileges": [
+    "nx-repository-view-maven2-cft-add",
+    "nx-repository-view-maven2-cft-browse",
+    "nx-repository-view-maven2-cft-edit",
+    "nx-repository-view-maven2-cft-read",
+    "nx-repository-view-maven2-libs-add",
+    "nx-repository-view-maven2-libs-browse",
+    "nx-repository-view-maven2-libs-edit",
+    "nx-repository-view-maven2-libs-read",
+    "nx-repository-view-maven2-pdt-add",
+    "nx-repository-view-maven2-pdt-browse",
+    "nx-repository-view-maven2-pdt-edit",
+    "nx-repository-view-maven2-pdt-read",
+    "nx-repository-view-maven2-schemas-add",
+    "nx-repository-view-maven2-schemas-browse",
+    "nx-repository-view-maven2-schemas-edit",
+    "nx-repository-view-maven2-schemas-read",
+    "nx-repository-view-maven2-repo-add",
+    "nx-repository-view-maven2-repo-browse",
+    "nx-repository-view-maven2-repo-edit",
+    "nx-repository-view-maven2-repo-read",
+    "nx-search-read"
+  ],
+  "roles": []
+}

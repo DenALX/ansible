@@ -1,0 +1,95 @@
+---
+- name: Развернуть конфигурацию приложения
+  hosts: all
+  gather_facts: true
+  become: yes
+#  become_method: sudo
+  become_user: cft
+  tasks:
+#    - name: Check if directory exists
+#      stat:
+#        path: "/fio/config/{{ ansible_facts['nodename'] }}"
+#      register: dir_check
+#    - name: Stop if directory already exists
+#      fail:
+#        msg: "Directory /fio/config/{{ ansible_facts['nodename'] }} already exists. Skipping creation."
+#      when: dir_check.stat.exists
+#    - name: create folder settings
+#      file:
+#        path: /fio/config_novicom/{{ ansible_facts['nodename'] }}/
+#        state: directory
+#        mode: '0755'
+#        owner: cft
+#        group: cft
+#      when: not dir_check.stat.exists
+#    - name: Развернуть конфиг application.properties
+#      template:
+#        src: application.properties.j2
+#        dest: /fio/config_novicom/{{ ansible_facts['nodename'] }}/application.properties
+#        mode: 0644
+
+    - name: Развернуть конфиг cda-settings.xml
+      template:
+        src: cda-settings.xml.j2
+        dest: /fio/config/{{ ansible_facts['nodename'] }}/cda-settings.xml
+        owner: cft
+        group: cft
+        mode: 0644
+
+    - name: Развернуть конфиг jaas-settings.xml
+      template:
+        src: jaas-settings.xml.j2
+        dest: /fio/config/{{ ansible_facts['nodename'] }}/jaas-settings.xml
+        owner: cft
+        group: cft
+        mode: 0644
+
+    - name: Развернуть конфиг log4j.properties
+      template:
+        src: log4j2.properties.j2
+        dest: /fio/config/{{ ansible_facts['nodename'] }}/log4j.properties
+        owner: cft
+        group: cft
+        mode: 0644
+
+    - name: Развернуть конфиг pool-settings.xml
+      template:
+        src: pool-settings.xml.j2
+        dest: /fio/config/{{ ansible_facts['nodename'] }}/pool-settings.xml
+        owner: cft
+        group: cft
+        mode: 0644
+
+    - name: Развернуть конфиг queue-settings.xml
+      template:
+        src: queue-settings.xml.j2
+        dest: /fio/config/{{ ansible_facts['nodename'] }}/queue-settings.xml
+        owner: cft
+        group: cft
+        mode: 0644
+
+    - name: Развернуть конфиг settings.xml
+      template:
+        src: settings.xml.j2
+        dest: /fio/config/{{ ansible_facts['nodename'] }}/settings.xml
+        owner: cft
+        group: cft
+        mode: 0644
+
+    - name: Развернуть конфиг job-settings.xml
+      template:
+        src: job-settings.xml.j2
+        dest: /fio/config/{{ ansible_facts['nodename'] }}/job-settings.xml
+        owner: cft
+        group: cft
+        mode: 0644
+
+#    - name: Развернуть конфиг setenv.sh
+#      template:
+#        src: setenv.sh.j2
+#        dest: /app/axiom-libercat9/bin/setenv.sh
+#        owner: cft
+#        group: cft
+#        mode: 0744
+
+

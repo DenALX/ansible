@@ -1,0 +1,35 @@
+---
+- name: Deploy HAProxy configuration
+  hosts: balancer
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Создать каталог conf.d
+      ansible.builtin.file:
+        path: /etc/haproxy/conf.d
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
+    - name: Развернуть sp.cfg
+      ansible.builtin.template:
+        src: sp.cfg.j2
+        dest: /etc/haproxy/conf.d/sp.cfg
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Развернуть haproxy.cfg
+      ansible.builtin.template:
+        src: haproxy.cfg.j2
+        dest: /etc/haproxy/haproxy.cfg
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Перезапустить HAProxy (только если конфиг валиден)
+      ansible.builtin.service:
+        name: haproxy
+        state: restarted

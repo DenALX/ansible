@@ -1,0 +1,59 @@
+---
+- name: Copy, extract, rename archive and set permissions
+  hosts: apps
+#  become: true
+  tasks:
+    - name: Ensure base directory exists
+      ansible.builtin.file:
+        path: "{{ deploy_dir }}"
+        state: directory
+        mode: "{{ dir_mode }}"
+
+    - name: Check if final directory already exists
+      ansible.builtin.stat:
+        path: "{{ deploy_dir }}/{{ final_dir_name_jdk }}"
+      register: final_dir
+
+    - name: Deploy archive (skip if already exists)
+      block:
+        - name: Create temporary extraction directory
+          ansible.builtin.tempfile:
+            state: directory
+            suffix: "_extract"
+          register: temp_dir
+
+        - name: Extract archive to temporary directory
+          ansible.builtin.unarchive:
+            src: "{{ archive_src_jdk }}"
+            dest: "{{ temp_dir.path }}"
+            remote_src: false
+
+        - name: Find extracted root folder
+          ansible.builtin.find:
+            paths: "{{ temp_dir.path }}"
+            file_type: directory
+            depth: 1
+          register: extracted_dir
+          failed_when: extracted_dir.matched != 1
+            # Безопасно остановит выполнение, если архив сломан или содержит >1 корневых папок
+
+        - name: Move extracted folder to final location
+          ansible.builtin.command:
+            cmd: "mv '{{ extracted_dir.files[0].path }}' '{{ deploy_dir }}/{{ final_dir_name_jdk }}'"
+          args:
+            creates: "{{ deploy_dir }}/{{ final_dir_name_jdk }}"
+
+        - name: Cleanup temporary directory
+          ansible.builtin.file:
+            path: "{{ temp_dir.path }}"
+            state: absent
+      when: not final_dir.stat.exists
+
+    - name: Set ownership and permissions recursively
+      ansible.builtin.file:
+        path: "{{ deploy_dir }}/{{ final_dir_name_jdk }}"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: "{{ dir_mode }}"
+        recurse: true
+

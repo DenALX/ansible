@@ -1,0 +1,93 @@
+---
+- name: Prepare Tomcat HOME/BASE structure
+  hosts: apps
+  gather_facts: true
+
+  vars:
+    tomcat_home: "{{ catalina }}/HOME"
+    tomcat_base: "{{ catalina }}/BASE"
+
+  tasks:
+
+    - name: Create HOME directory
+      ansible.builtin.file:
+        path: "{{ tomcat_home }}"
+        state: directory
+        mode: '0755'
+
+    - name: Create BASE/bin directory
+      ansible.builtin.file:
+        path: "{{ tomcat_base }}/bin"
+        state: directory
+        mode: '0755'
+
+    - name: Check source directories for HOME move
+      ansible.builtin.stat:
+        path: "{{ catalina }}/{{ item }}"
+      loop:
+        - bin
+        - lib
+      register: home_dirs
+
+    - name: Move bin and lib to HOME
+      ansible.builtin.command:
+        cmd: "mv -f {{ item.item }} {{ tomcat_home }}/"
+      args:
+        chdir: "{{ catalina }}"
+      when: item.stat.exists
+      loop: "{{ home_dirs.results }}"
+
+    - name: Check source directories for HOME move
+      ansible.builtin.stat:
+        path: "{{ catalina }}/{{ item }}"
+      loop:
+        - bin
+        - lib
+      register: home_dirs
+
+    - name: Move bin and lib to HOME
+      ansible.builtin.command:
+        cmd: "mv -f {{ item.item }} {{ tomcat_home }}/"
+      args:
+        chdir: "{{ catalina }}"
+      when: item.stat.exists
+      loop: "{{ home_dirs.results }}"
+
+    - name: Remove unnecessary webapps directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop:
+        - "{{ tomcat_base }}/webapps/docs"
+        - "{{ tomcat_base }}/webapps/examples"
+
+    - name: Copy tomcat-juli.jar to BASE/bin
+      ansible.builtin.copy:
+        src: "{{ tomcat_home }}/bin/tomcat-juli.jar"
+        dest: "{{ tomcat_base }}/bin/tomcat-juli.jar"
+        remote_src: true
+        mode: '0644'
+
+    - name: Create setenv.sh from template
+      ansible.builtin.template:
+        src: setenv.sh.j2
+        dest: "{{ tomcat_base }}/bin/setenv.sh"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: '0755'
+
+    - name: Create setenv.sh from template
+      ansible.builtin.template:
+        src: start.sh.j2
+        dest: "{{ catalina }}/start.sh"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: '0755'
+
+    - name: Create setenv.sh from template
+      ansible.builtin.template:
+        src: stop.sh.j2
+        dest: "{{ catalina }}/stop.sh"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: '0755'

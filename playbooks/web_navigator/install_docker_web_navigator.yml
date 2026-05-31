@@ -1,0 +1,31 @@
+---
+- name: Install Docker from Astra repository
+  hosts: nexus1
+  become: true
+
+  tasks:
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
+
+    - name: Install Docker packages
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - docker-compose
+          - python3-docker
+          - python3-requests
+        state: present
+
+    - name: Start and enable Docker
+      ansible.builtin.systemd:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Add current user to docker group
+      ansible.builtin.user:
+        name: "sa"
+#        name: "{{ ansible_user }}"
+        groups: docker
+        append: true

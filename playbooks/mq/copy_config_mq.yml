@@ -1,0 +1,57 @@
+---
+- name: Развернуть конфигурацию Active MQ
+  hosts: activemq
+  gather_facts: true
+#  become: yes
+#  become_method: sudo
+#  become_user: cft
+  tasks:
+
+    - name: Развернуть конфиг activemq.xml
+      template:
+        src: activemq.xml.j2
+        dest: "{{ deploy_dir }}/activemq/conf/activemq.xml"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: 0644
+
+    - name: Развернуть конфиг activemq.xml
+      template:
+        src: jetty.xml.j2
+        dest: "{{ deploy_dir }}/activemq/conf/jetty.xml"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: 0644
+
+    - name: Развернуть конфиг jmx.password
+      template:
+        src: jmx.password.j2
+        dest: "{{ deploy_dir }}/activemq/conf/jmx.password"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: 0644
+
+    - name: Развернуть конфиг user.propities
+      template:
+        src: users.properties.j2
+        dest: "{{ deploy_dir }}/activemq/conf/users.properties"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: 0644
+
+    - name: Развернуть скрипт start.sh
+      template:
+        src: start.sh.j2
+        dest: "{{ deploy_dir }}/activemq/start.sh"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: 0755
+
+    - name: Развернуть скрипт stop.sh
+      template:
+        src: stop.sh.j2
+        dest: "{{ deploy_dir }}/activemq/stop.sh"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: 0755
+

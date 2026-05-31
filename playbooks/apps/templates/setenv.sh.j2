@@ -1,0 +1,3 @@
+#!/bin/sh
+CATALINA_OPTS="-server -Xms{{ xms }}G -Xmx{{ xmx }}G -Dibso.container.settings={{ deploy_dir }}/config/settings.xml -Dfile.encoding=UTF8 -Dlog4j2.configurationFile={{ deploy_dir }}/config/log4j2.properties -Djava.locale.providers=COMPAT"
+

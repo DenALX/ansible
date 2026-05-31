@@ -1,0 +1,38 @@
+---
+- name: Deploy Nexus with dual-directory structure
+  hosts: app1          # Замените на нужную группу, если нужно
+#  become: true             # Требуется для записи в /app и смены владельца
+  tasks:
+    - name: Ensure base directory exists
+      ansible.builtin.file:
+        path: "{{ deploy_dir }}/nexus"
+        state: directory
+        mode: "{{ dir_mode }}"
+
+    - name: Check if renamed app directory already exists
+      ansible.builtin.stat:
+        path: "{{ deploy_dir }}/nexus/{{ new_app_dir_nx }}"
+      register: nexus_app_check
+
+    - name: Extract and rename Nexus directories
+      block:
+        - name: Extract archive to target directory
+          ansible.builtin.unarchive:
+            src: "{{ archive_src_nx }}"
+            dest: "{{ deploy_dir }}/nexus"
+            remote_src: false
+
+        - name: Rename extracted application directory
+          ansible.builtin.command:
+            cmd: "mv '{{ deploy_dir }}/nexus/{{ old_app_dir_nx }}' '{{ deploy_dir }}/nexus/{{ new_app_dir_nx }}'"
+          args:
+            creates: "{{ deploy_dir }}/nexus/{{ new_app_dir_nx }}"
+      when: not nexus_app_check.stat.exists
+
+    - name: Set ownership and permissions recursively
+      ansible.builtin.file:
+        path: "{{ deploy_dir }}/nexus"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: "{{ dir_mode }}"
+        recurse: true

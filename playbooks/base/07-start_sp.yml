@@ -1,0 +1,17 @@
+---
+- name: Запуск start.sh в фоне
+  hosts: all
+#  gather_facts: false
+#  become: no 
+
+  tasks:
+    - name: Start Tomcat
+      become: yes
+      become_user: cft
+      environment:
+        JAVA_HOME: "/app/jdk-pro"
+        PATH: "/app/jdk-pro/bin:{{ ansible_env.PATH }}"
+      command: nohup "/app/axiom-libercat9/start_tomcat.sh"
+
+
+

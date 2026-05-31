@@ -1,0 +1,15 @@
+---
+- name: copy war
+  hosts: jobs
+  gather_facts: true
+  tasks:
+
+    - name: "Copy lic"
+      ansible.builtin.copy:
+        src: "files/license/"
+        dest: "{{ deploy_dir }}/license"
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: '0644'
+
+

@@ -1,0 +1,8 @@
+---
+- include: ./apps/install_tomcat.yml
+- include: ./apps/copy_jdk_pro.yml
+- include: ./apps/prepare_tomcat.yml
+- include: ./apps/04-config_copy.yml
+- include: ./apps/05-copy_war.yml
+- include: ./apps/copy_lic.yml
+

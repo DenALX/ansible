@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd"><properties>
+
+    <entry key="tomcat-0.alias">matamodel</entry>
+    <entry key="tomcat-0.driver-url">jdbc:ignite:thin://127.0.0.1:65482;schema=IBS</entry>
+    <entry key="tomcat-0.factory-class">org.apache.ignite.IgniteJdbcThinDriver</entry>
+    <entry key="tomcat-0.inactive-connection-timeout">60</entry>
+    <entry key="tomcat-0.initial-connection-count">100</entry>
+    <entry key="tomcat-0.maximum-connection-count">400</entry>
+    <entry key="tomcat-0.minimum-connection-count">100</entry>
+    <entry key="tomcat-0.password"></entry>
+    <entry key="tomcat-0.timeout-check-interval">1</entry>
+    <entry key="tomcat-0.user"></entry>   
+
+	<entry key="tomcat-1.alias">security</entry>
+	<entry key="tomcat-1.driver-url">jdbc:postgresql://10.30.1.120:5432/nbs?currentSchema=sys,bank,app,rtl,uadm,aud,ibs,public,pg_catalog&amp;reWriteBatchedInserts=true&amp;tcpNoDelay=true</entry>
+	<entry key="tomcat-1.factory-class">org.postgresql.Driver</entry>
+	<entry key="tomcat-1.user">ibs</entry>
+	<entry key="tomcat-1.password">IBS</entry>
+	<entry key="tomcat-1.inactive-connection-timeout">60</entry>
+	<entry key="tomcat-1.initial-connection-count">100</entry>
+	<entry key="tomcat-1.maximum-connection-count">288</entry>
+	<entry key="tomcat-1.minimum-connection-count">100</entry>
+	<entry key="tomcat-1.timeout-check-interval">1</entry>
+
+	<entry key="tomcat-2.alias">app_adm</entry>
+	<entry key="tomcat-2.driver-url">jdbc:postgresql://10.30.1.120:5432/nbs?currentSchema=sys,bank,app,rtl,uadm,aud,ibs,public,pg_catalog</entry>
+	<entry key="tomcat-2.factory-class">org.postgresql.Driver</entry>
+	<entry key="tomcat-2.user">app_adm</entry>
+	<entry key="tomcat-2.password">app_adm</entry>
+	<entry key="tomcat-2.inactive-connection-timeout">60</entry>
+	<entry key="tomcat-2.initial-connection-count">9</entry>
+	<entry key="tomcat-2.maximum-connection-count">18</entry>
+	<entry key="tomcat-2.minimum-connection-count">1</entry>
+	<entry key="tomcat-2.timeout-check-interval">1</entry>
+
+	<entry key="tomcat-3.alias">app_srv_pgs</entry>
+	<entry key="tomcat-3.driver-url">jdbc:postgresql://10.30.1.120:5432/nbs?currentSchema=sys,bank,app,rtl,uadm,aud,ibs,public,pg_catalog&amp;preparedStatementCacheQueries=32768&amp;reWriteBatchedInserts=true&amp;tcpNoDelay=true</entry>
+	<entry key="tomcat-3.factory-class">org.postgresql.Driver</entry>
+	<entry key="tomcat-3.user">app_srv</entry>
+	<entry key="tomcat-3.password">app_srv</entry>
+	<entry key="tomcat-3.inactive-connection-timeout">60</entry>
+	<entry key="tomcat-3.initial-connection-count">100</entry>
+	<entry key="tomcat-3.maximum-connection-count">298</entry>
+	<entry key="tomcat-3.minimum-connection-count">100</entry>
+	<entry key="tomcat-3.timeout-check-interval">1</entry>
+	
+</properties>

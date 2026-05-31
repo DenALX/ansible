@@ -1,0 +1,39 @@
+---
+- name: Развернуть конфигурацию приложения
+  hosts: uadmin
+  gather_facts: true
+  tasks:
+    - name: Развернуть конфиг application.properties
+      template:
+        src: application.properties.j2
+        dest: "{{ deploy_dir }}/config/application.properties"
+#        dest: /app/config/application.properties
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: 0644
+
+#    - name: Развернуть конфиг cda-settings.xml
+#      template:
+#        src: cda-settings.xml.j2
+#        dest: /app/config/cda-settings.xml
+#        owner: "{{ owner_user }}"
+#        group: "{{ owner_group }}"
+#        mode: 0644
+
+#    - name: Развернуть конфиг jaas-settings.xml
+#      template:
+#        src: jaas-settings.xml.j2
+#        dest: {{ deploy_dir }}/config/jaas-settings.xml
+#        owner: "{{ owner_user }}"
+#        group: "{{ owner_group }}"
+#        mode: 0644
+
+    - name: Развернуть конфиг log4j.properties
+      template:
+        src: log4j2.properties.j2
+        dest: "{{ deploy_dir }}/config/log4j.properties"
+#        dest: /app/config/log4j.properties
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+        mode: 0644
+

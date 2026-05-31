@@ -1,0 +1,54 @@
+---
+- name: Запуск приложения через кастомный скрипт
+  hosts: nexus
+  gather_facts: false
+#  become: true
+  vars:
+    # Путь к вашему скрипту на целевом сервере
+    app_start_script: "/app/nexus/nexus/start_nexus.sh"
+    # Пользователь, от имени которого запускается приложение
+    app_user: "sa"
+    # JAVA_HOME (дублируется в environment для надёжности)
+    java_home: "/app/jdk_pro"
+    INSTALL4J_JAVA_HOME: "/app/jdk_pro"
+    # Путь к бинарнику для проверки статуса
+    nexus_bin: "/app/nexus/nexus/bin/nexus"
+
+  tasks:
+    # 2. Проверка текущего статуса приложения
+    - name: Проверить, запущено ли приложение
+      command: "{{ nexus_bin }} status"
+      register: app_status
+      ignore_errors: true
+      changed_when: false
+      become_user: "{{ app_user }}"
+      environment:
+        INSTALL4J_JAVA_HOME: "{{ java_home }}"
+        JAVA_HOME: "{{ java_home }}"
+
+    # 3. Запуск через скрипт (только если не запущено)
+    - name: Запустить приложение через скрипт
+      shell: "{{ app_start_script }}"
+      args:
+        executable: /bin/bash
+      environment:
+        JAVA_HOME: "{{ java_home }}"
+        INSTALL4J_JAVA_HOME: "{{ java_home }}"
+      become_user: "{{ app_user }}"
+      when: "'running' not in (app_status.stdout | default('') | lower)"
+      async: 60
+      poll: 0
+      register: start_job
+
+    - name: Дождаться успешного запуска
+      command: "{{ nexus_bin }} status"
+      register: final_status
+      until: "'running' in final_status.stdout | lower"
+      retries: 10
+      delay: 3
+      become_user: "{{ app_user }}"
+      changed_when: false
+      failed_when: final_status.rc != 0
+      environment:
+        INSTALL4J_JAVA_HOME: "{{ java_home }}"
+        JAVA_HOME: "{{ java_home }}"

@@ -1,0 +1,17 @@
+{
+  "name": "repo",
+  "online": true,
+  "storage": {
+    "blobStoreName": "default",
+    "strictContentTypeValidation": true
+  },
+  "group": {
+    "memberNames": [
+      "pdt",
+      "schemas",
+      "libs",
+      "cft",
+      "maven-public"
+    ]
+  }
+}

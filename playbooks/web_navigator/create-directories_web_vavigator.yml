@@ -1,0 +1,44 @@
+---
+- name: Create directories web_navigator
+  hosts: nexus
+#  become: yes
+#  become_method: sudo
+#  become_user: sa
+  gather_facts: true
+
+  tasks:
+
+    - name: Create /app/web_navigator directory
+      file:
+        path: /app/web_navigator
+        state: directory
+        mode: '0755'
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+      register: web_navigator_dir
+
+
+    - name: Create /app/web_navigator/certs directory
+      file:
+        path: /app/web_navigator/certs
+        state: directory
+        mode: '0755'
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+      register: certs_dir
+
+    - name: Create /app/web_navigator/logs directory
+      file:
+        path: /app/web_navigator/logs
+        state: directory
+        mode: '0755'
+        owner: "{{ owner_user }}"
+        group: "{{ owner_group }}"
+      register: logs_dir
+
+
+
+    - name: Display created directories
+      debug:
+        msg: "Created: {{ item.path }} (changed: {{ item.changed }})"
+      loop: "{{ [web_navigator_dir, certs_dir, logs_dir] }}"

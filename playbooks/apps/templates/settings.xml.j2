@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+    <entry key="dao.business.database-unit">BUSINESS-DATA</entry>
+    <entry key="dao.system.database-unit">SYSTEM-DATA</entry>
+    <entry key="dao.metamodel.database-unit">METAMODEL</entry>
+    <entry key="dao.security.database-unit">SECURITY</entry>
+    
+    <!--entry key="ru.cft.platform.business.runtime.dao.MetaModelDAO.database-unit">METAMODEL</entry-->
+    <entry key="ru.cft.platform.business.runtime.dao.MetaClassesDAO.database-unit">METAMODEL</entry>
+    
+    <entry key="ru.cft.platform.business.runtime.core.plib.Service">ru.cft.platform.postgre.runtime.service.core.plib</entry>
+
+    <entry key="enable-java-calendar-check-date">true</entry>
+    <!-- stdio.root_path -->
+    <entry key="stdio.home_path">{{ fiohome }}</entry>
+    <!-- stdio.temp_path -->
+    <entry key="stdio.temp_path">{{ fiotmp }}</entry>
+
+    <entry key="disable-lock-touch-service">true</entry>
+    <entry key="edoc.installed">0</entry>
+    <!--entry key="log4j.properties">/app/PG_NVKM_DEV_TOMCAT/log4j.properties</entry-->
+    <entry key="disable-exec-condition-select">true</entry>
+    <entry key="session.nls.init">false</entry>
+    <entry key="enable-light-sessions">true</entry>
+    
+    <entry key="core.jaas.config.name">LoginModule</entry>
+    
+    <entry key="method.calculate.expressions.disable-no-data-found">true</entry>
+    <!-- Копирование групп доступа пользователя из dao.security.database-unit в dao.metamodel.database-unit -->
+    <entry key="enable-user-groups-transfer-to-model">true</entry>
+
+    <entry key="lic.installation">/app/license/{{ lic_inst }}</entry>
+    <entry key="lic.sul">/app/license/{{ lic_sul }}</entry>
+
+    <!--entry key="lic.applications">/app/PG_NVKM_DEV_TOMCAT/license/tya.xsap</entry-->
+        <entry key="lic.applications-1">/app/license/{{ lic_app1 }}</entry>
+        <entry key="lic.applications-2">/app/license/{{ lic_app2 }}</entry>
+    
+    <entry key="enable-java-calendar-check-date">true</entry>
+    <entry key="ru.cft.platform.business.runtime.core.calendar_mgr.Service">ru.cft.platform.calendars.service.CalendarManager</entry>
+    <entry key="ru.cft.platform.business.runtime.core.calendar_rules.Service">ru.cft.platform.calendars.service.CalendarRules</entry>
+
+    <entry key="dao.calendars.database-unit">BUSINESS-DATA</entry>
+    <entry key="useExternalQueue">true</entry>
+    <entry key="enable-jms-transaction">true</entry>
+    <entry key="protocol.remoteservicecall.enable">true</entry>
+
+    <entry key="method.transaction.force-commit">true</entry>
+    <entry key="ru.cft.platform.job.optimize.mode">true</entry>
+    <entry key="hibernate-repeat-actions">false</entry>
+    <entry key="dynamic-plp-cache-limit">100000</entry>
+    <entry key="lock.form.entity">true</entry>
+
+
+    <!--entry key="protocol.version">9.49</entry-->
+
+</properties>

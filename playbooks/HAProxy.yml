@@ -1,0 +1,3 @@
+---
+- include: ./balancer/install_HA.yml
+- include: ./balancer/set_config_file.yml

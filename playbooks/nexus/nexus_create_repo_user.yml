@@ -1,0 +1,182 @@
+---
+- name: Nexus | Full Setup (Repos + Role + User)
+  hosts: nexus
+  gather_facts: yes
+  become: no
+
+  vars:
+    # === Настройки подключения к Nexus ===
+    nexus_url: https://172.29.68.30:8084
+    pas_admin_nexus: "admin"  
+    
+    # === Директория с JSON файлами ===
+    nexus_json_dir: "./api_nexus"
+    
+    # === Новый пароль для пользователя upload ===
+    upload_user_password: "123321"  
+
+  tasks:
+    # ─────────────────────────────────────────
+    # 0. Проверка доступности Nexus
+    # ─────────────────────────────────────────
+    - name: Wait for Nexus to be ready
+      wait_for:
+        host: "{{ nexus_url }}"
+        timeout: 120
+        state: started
+      tags: [pre-check]
+
+    # ─────────────────────────────────────────
+    # 1. Создание Hosted репозиториев
+    # ─────────────────────────────────────────
+    - name: Nexus. Create libs repo.
+      uri:
+        url: '{{ nexus_url }}/service/rest/v1/repositories/maven/hosted'
+        method: POST
+        body_format: json
+        body: "{{ lookup('ansible.builtin.file', nexus_json_dir + '/libs.json') }}"
+        headers:
+          Content-Type: application/json
+        force_basic_auth: yes
+        url_username: admin
+        url_password: "{{ pas_admin_nexus }}"
+        status_code: [201, 409]
+        validate_certs: no
+        timeout: 30
+      register: v_curl_libs
+      tags: [repos, hosted]
+
+    - name: Nexus. Create pdt repo.
+      uri:
+        url: '{{ nexus_url }}/service/rest/v1/repositories/maven/hosted'
+        method: POST
+        body_format: json
+        body: "{{ lookup('ansible.builtin.file', nexus_json_dir + '/pdt.json') }}"
+        headers:
+          Content-Type: application/json
+        force_basic_auth: yes
+        url_username: admin
+        url_password: "{{ pas_admin_nexus }}"
+        status_code: [201, 409]
+        validate_certs: no
+        timeout: 30
+      register: v_curl_pdt
+      tags: [repos, hosted]
+
+    - name: Nexus. Create schemas repo.
+      uri:
+        url: '{{ nexus_url }}/service/rest/v1/repositories/maven/hosted'
+        method: POST
+        body_format: json
+        body: "{{ lookup('ansible.builtin.file', nexus_json_dir + '/schemas.json') }}"
+        headers:
+          Content-Type: application/json
+        force_basic_auth: yes
+        url_username: admin
+        url_password: "{{ pas_admin_nexus }}"
+        status_code: [201, 409]
+        validate_certs: no
+        timeout: 30
+      register: v_curl_schemas
+      tags: [repos, hosted]
+
+    # ─────────────────────────────────────────
+    # 2. Создание Proxy репозиториев
+    # ─────────────────────────────────────────
+    - name: Nexus. Create cft proxy repo.
+      uri:
+        url: '{{ nexus_url }}/service/rest/v1/repositories/maven/proxy'
+        method: POST
+        body_format: json
+        body: "{{ lookup('ansible.builtin.file', nexus_json_dir + '/cft.json') }}"
+        headers:
+          Content-Type: application/json
+        force_basic_auth: yes
+        url_username: admin
+        url_password: "{{ pas_admin_nexus }}"
+        status_code: [201, 409]
+        validate_certs: no
+        timeout: 30
+      register: v_curl_cft
+      tags: [repos, proxy]
+
+    # ─────────────────────────────────────────
+    # 3. Создание Group репозиториев
+    # ─────────────────────────────────────────
+    - name: Nexus. Create repo group.
+      uri:
+        url: '{{ nexus_url }}/service/rest/v1/repositories/maven/group'
+        method: POST
+        body_format: json
+        body: "{{ lookup('ansible.builtin.file', nexus_json_dir + '/repo.json') }}"
+        headers:
+          Content-Type: application/json
+        force_basic_auth: yes
+        url_username: admin
+        url_password: "{{ pas_admin_nexus }}"
+        status_code: [201, 409]
+        validate_certs: no
+        timeout: 30
+      register: v_curl_repo
+      tags: [repos, group]
+
+    # ─────────────────────────────────────────
+    # 4. Создание роли "upload"
+    # ─────────────────────────────────────────
+    - name: Nexus. Create upload role.
+      uri:
+        url: '{{ nexus_url }}/service/rest/v1/security/roles'
+        method: POST
+        body_format: json
+        body: "{{ lookup('ansible.builtin.file', nexus_json_dir + '/upload.json') }}"
+        headers:
+          Content-Type: application/json
+        force_basic_auth: yes
+        url_username: admin
+        url_password: "{{ pas_admin_nexus }}"
+        status_code: [200, 201, 409]  # 200=updated, 201=created, 409=exists
+        validate_certs: no
+        timeout: 30
+      register: v_curl_role
+      tags: [security, role]
+
+    # ─────────────────────────────────────────
+    # 5. Создание пользователя "upload"
+    # ─────────────────────────────────────────
+    - name: Nexus. Create upload user.
+      uri:
+        url: '{{ nexus_url }}/service/rest/v1/security/users'
+        method: POST
+        body_format: json
+        body: "{{ lookup('ansible.builtin.file', nexus_json_dir + '/user-upload.json') }}"
+        headers:
+          Content-Type: application/json
+        force_basic_auth: yes
+        url_username: admin
+        url_password: "{{ pas_admin_nexus }}"
+        status_code: [200, 201, 409]
+        validate_certs: no
+        timeout: 30
+      register: v_curl_user
+      tags: [security, user]
+
+    # ─────────────────────────────────────────
+    # 6. Вывод результатов
+    # ─────────────────────────────────────────
+    - name: Show setup summary
+      debug:
+        msg:
+          - "=========================================="
+          - "🎯 Nexus Full Setup Summary"
+          - "=========================================="
+          - "📦 Repositories:"
+          - "   - libs: {{ '✅ Created' if v_curl_libs.status == 201 else 'ℹ️ Exists' if v_curl_libs.status == 409 else '❌ Failed' }}"
+          - "   - pdt: {{ '✅ Created' if v_curl_pdt.status == 201 else 'ℹ️ Exists' if v_curl_pdt.status == 409 else '❌ Failed' }}"
+          - "   - schemas: {{ '✅ Created' if v_curl_schemas.status == 201 else 'ℹ️ Exists' if v_curl_schemas.status == 409 else '❌ Failed' }}"
+          - "   - cft (proxy): {{ '✅ Created' if v_curl_cft.status == 201 else 'ℹ️ Exists' if v_curl_cft.status == 409 else '❌ Failed' }}"
+          - "   - repo (group): {{ '✅ Created' if v_curl_repo.status == 201 else 'ℹ️ Exists' if v_curl_repo.status == 409 else '❌ Failed' }}"
+          - "🔐 Security:"
+          - "   - role 'upload': {{ '✅ Created' if v_curl_role.status in [200,201] else 'ℹ️ Exists' if v_curl_role.status == 409 else '❌ Failed' }}"
+          - "   - user 'upload': {{ '✅ Created' if v_curl_user.status == 201 else 'ℹ️ Exists' if v_curl_user.status == 409 else '❌ Failed' }}"
+          - "=========================================="
+      tags: [summary]
